@@ -16,7 +16,7 @@ test('Pages security headers are built and executable scripts are self-hosted', 
   assert.match(headers, /style-src 'self' 'sha256-[^']+' 'sha256-[^']+';/);
   assert.match(headers, /style-src-attr 'unsafe-inline';/);
   assert.match(headers, /connect-src[^;]*https:\/\/www\.chatbase\.com/);
-  assert.match(headers, /frame-src[^;]*https:\/\/www\.chatbase\.co/);
+  assert.match(headers, /frame-src[^;]*https:\/\/www\.chatbase\.com/);
   assert.doesNotMatch(headers, /(?:^|; )script-src [^;]*unsafe-inline|(?:^|; )style-src(?:-elem)? [^;]*unsafe-inline|unsafe-eval/);
   for (const directive of [
     'Strict-Transport-Security: max-age=31536000',
