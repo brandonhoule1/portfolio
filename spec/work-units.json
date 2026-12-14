@@ -2,7 +2,7 @@
   "version": "0.7.1",
   "meta": {
     "version": "1.0.0",
-    "lastUpdated": "2026-11-27T02:24:24.628Z"
+    "lastUpdated": "2026-12-14T20:39:54.791Z"
   },
   "workUnits": {
     "FOUND-001": {
@@ -2746,6 +2746,34 @@
         }
       ],
       "nextExampleId": 4
+    },
+    "CHAT-001": {
+      "id": "CHAT-001",
+      "title": "Add Chatbase assistant to portfolio site",
+      "type": "task",
+      "status": "done",
+      "createdAt": "2026-12-14T20:00:51.762Z",
+      "updatedAt": "2026-12-14T20:39:54.791Z",
+      "description": "Load Brandon's provided Chatbase embed on portfolio pages and allow only required Chatbase hosts through the Content Security Policy. Acceptance: built pages include the loader; CSP permits the loader, API and iframe hosts without weakening existing directives.",
+      "children": [],
+      "stateHistory": [
+        {
+          "state": "specifying",
+          "timestamp": "2026-12-14T20:39:45.340Z"
+        },
+        {
+          "state": "implementing",
+          "timestamp": "2026-12-14T20:39:45.845Z"
+        },
+        {
+          "state": "validating",
+          "timestamp": "2026-12-14T20:39:54.469Z"
+        },
+        {
+          "state": "done",
+          "timestamp": "2026-12-14T20:39:54.791Z"
+        }
+      ]
     }
   },
   "states": {
@@ -2797,11 +2825,13 @@
       "PORT-033",
       "PORT-034",
       "PORT-036",
-      "PORT-038"
+      "PORT-038",
+      "CHAT-001"
     ],
     "blocked": []
   },
   "prefixCounters": {
-    "PORT": 38
+    "PORT": 38,
+    "CHAT": 1
   }
 }

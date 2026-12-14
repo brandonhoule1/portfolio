@@ -20,9 +20,10 @@ export function renderSiteFooter() {
 
 export function applySiteShell(html, active = '', options = {}) {
   const withHeader = replaceShellMarker(html, '<!--SITE_HEADER-->', renderSiteHeader(active));
-  return options.includeFooter === false
+  const withFooter = options.includeFooter === false
     ? withHeader
     : replaceShellMarker(withHeader, '<!--SITE_FOOTER-->', renderSiteFooter());
+  return withFooter.replace('</body>', '<script src="/scripts/chatbase.js" defer></script></body>');
 }
 
 function replaceShellMarker(html, marker, content) {

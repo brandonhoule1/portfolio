@@ -13,7 +13,11 @@ test('Pages security headers are built and executable scripts are self-hosted', 
   assert.match(headers, /script-src 'self' https:\/\/challenges\.cloudflare\.com/);
   assert.match(headers, /frame-src https:\/\/challenges\.cloudflare\.com/);
   assert.match(headers, /connect-src 'self' https:\/\/challenges\.cloudflare\.com/);
-  assert.doesNotMatch(headers, /unsafe-inline|unsafe-eval/);
+  assert.match(headers, /style-src 'self' 'sha256-[^']+' 'sha256-[^']+';/);
+  assert.match(headers, /style-src-attr 'unsafe-inline';/);
+  assert.match(headers, /connect-src[^;]*https:\/\/www\.chatbase\.com/);
+  assert.match(headers, /frame-src[^;]*https:\/\/www\.chatbase\.co/);
+  assert.doesNotMatch(headers, /(?:^|; )script-src [^;]*unsafe-inline|(?:^|; )style-src(?:-elem)? [^;]*unsafe-inline|unsafe-eval/);
   for (const directive of [
     'Strict-Transport-Security: max-age=31536000',
     'X-Content-Type-Options: nosniff',
@@ -27,6 +31,7 @@ test('Pages security headers are built and executable scripts are self-hosted', 
   for (const file of ['contact/index.html', 'resume.html']) {
     const html = fs.readFileSync(path.join('dist', file), 'utf8');
     assert.match(html, /<script src="\/scripts\/(?:contact|resume)\.js" defer><\/script>/);
+    assert.equal([...html.matchAll(/<script src="\/scripts\/chatbase\.js" defer><\/script>/g)].length, 1);
   }
   for (const file of walkHtml('dist')) {
     const html = fs.readFileSync(file, 'utf8');
@@ -38,6 +43,7 @@ test('Pages security headers are built and executable scripts are self-hosted', 
   // @step And contact and resume behavior loads from same-origin JavaScript without inline scripts
   assert.ok(fs.existsSync(path.join('dist', 'scripts', 'contact.js')));
   assert.ok(fs.existsSync(path.join('dist', 'scripts', 'resume.js')));
+  assert.ok(fs.existsSync(path.join('dist', 'scripts', 'chatbase.js')));
 });
 
 function* walkHtml(directory) {

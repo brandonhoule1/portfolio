@@ -9,6 +9,11 @@
       "prefix": "PORT",
       "description": "Portfolio requirements and engineering quality",
       "createdAt": "2026-11-23T17:37:37.563Z"
+    },
+    "CHAT": {
+      "prefix": "CHAT",
+      "description": "Chatbase website integration",
+      "createdAt": "2026-12-14T20:00:51.654Z"
     }
   }
 }
