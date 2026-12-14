@@ -105,9 +105,7 @@ if (fs.existsSync(resume)) fs.copyFileSync(resume, path.join(out, 'downloads', p
 for (const file of ['source-review-brief-template.md', 'duolingo-ai-review-sample.md']) {
   fs.copyFileSync(path.join(root, 'public', 'downloads', file), path.join(out, 'downloads', file));
 }
-fs.mkdirSync(path.join(out, 'images'), { recursive: true });
-const portrait = path.join(root, 'public', 'images', 'brandon-houle-linkedin.jpg');
-if (fs.existsSync(portrait)) fs.copyFileSync(portrait, path.join(out, 'images', path.basename(portrait)));
+fs.cpSync(path.join(root, 'public', 'images'), path.join(out, 'images'), { recursive: true });
 const requirements = loadCatalog(root);
 fs.writeFileSync(path.join(out, 'requirements.json'), JSON.stringify(requirements, null, 2));
 const reportPath = path.join(root, 'public/evidence.json');
