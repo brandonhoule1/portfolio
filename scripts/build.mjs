@@ -1,10 +1,9 @@
+import { readPublishedHistory } from '../src/history.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCatalog } from '../src/catalog.mjs';
-import { renderRequirements, escapeHtml } from '../src/html.mjs';
 import { manualCases, renderManualCasesCsv, renderManualCasesMarkdown } from '../src/manual-cases.mjs';
-import { readPublishedHistory, renderCommitList } from '../src/history.mjs';
 import { applySiteShell } from '../src/site-shell.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
@@ -12,15 +11,14 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 buildStaticAssets();
 let home = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
-const commits = await readPublishedHistory(root);
-home = applySiteShell(home, '');
+home = applySiteShell(home, 'home');
 fs.writeFileSync(path.join(out, 'index.html'), home);
 buildContentPages();
 buildContactPage();
 buildDirectoryPages();
 
 function buildStaticAssets() {
-  for (const file of ['site.css', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt']) {
+  for (const file of ['site.css', 'folio.css', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt']) {
     fs.copyFileSync(path.join(root, 'public', file), path.join(out, file));
   }
   fs.cpSync(path.join(root, 'public', 'scripts'), path.join(out, 'scripts'), { recursive: true });
@@ -30,7 +28,7 @@ function buildContentPages() {
 for (const [name, active, marker, fragment] of [
   ['ai-enablement.html', 'ai-enablement', null, null],
   ['ai-enablement-perspectives.html', 'ai-enablement', null, null],
-  ['how-i-think-about-ai.html', 'ai-enablement', null, null],
+  ['how-i-think-about-ai.html', 'insights', null, null],
   ['leadership.html', 'leadership', null, null],
   ['first-90-days.html', 'first-90-days', null, null],
   ['case-studies.html', 'case-studies', '<!--CASE_STUDIES-->', 'case-studies.htmlfrag'],
@@ -38,7 +36,7 @@ for (const [name, active, marker, fragment] of [
 ]) {
   let page = fs.readFileSync(path.join(root, 'public', name), 'utf8');
   if (marker) page = page.replace(marker, fs.readFileSync(path.join(root, 'public', fragment), 'utf8'));
-  fs.writeFileSync(path.join(out, name), applySiteShell(page, active, { includeFooter: name !== 'resume.html' }));
+  fs.writeFileSync(path.join(out, name), applySiteShell(page, active));
 }
 
 }
@@ -72,7 +70,7 @@ fs.writeFileSync(path.join(out, 'recruiter', 'index.html'), applySiteShell(recru
 const blogRoot = path.join(root, 'public', 'blog');
 const blogIndex = fs.readFileSync(path.join(blogRoot, 'index.html'), 'utf8');
 fs.mkdirSync(path.join(out, 'blog'), { recursive: true });
-fs.writeFileSync(path.join(out, 'blog', 'index.html'), applySiteShell(blogIndex, 'blog'));
+fs.writeFileSync(path.join(out, 'blog', 'index.html'), applySiteShell(blogIndex, 'insights'));
 for (const entry of fs.readdirSync(blogRoot, { withFileTypes: true })) {
   if (entry.isDirectory()) fs.cpSync(path.join(blogRoot, entry.name), path.join(out, 'blog', entry.name), { recursive: true });
 }
@@ -83,7 +81,7 @@ fs.writeFileSync(path.join(independentOut, 'index.html'), applySiteShell(indepen
 fs.copyFileSync(path.join(root, 'public', 'independent', 'independent.css'), path.join(independentOut, 'independent.css'));
 }
 
-fs.writeFileSync(path.join(out, 'commits.json'), JSON.stringify(commits, null, 2));
+fs.writeFileSync(path.join(out, 'commits.json'), JSON.stringify(await readPublishedHistory(root), null, 2));
 const independentUrl = 'https://brandonhoule.com/independent/';
 const sitemapPath = path.join(out, 'sitemap.xml');
 let sitemap = fs.readFileSync(sitemapPath, 'utf8');
@@ -105,9 +103,7 @@ if (fs.existsSync(resume)) fs.copyFileSync(resume, path.join(out, 'downloads', p
 for (const file of ['source-review-brief-template.md', 'duolingo-ai-review-sample.md']) {
   fs.copyFileSync(path.join(root, 'public', 'downloads', file), path.join(out, 'downloads', file));
 }
-fs.mkdirSync(path.join(out, 'images'), { recursive: true });
-const portrait = path.join(root, 'public', 'images', 'brandon-houle-linkedin.jpg');
-if (fs.existsSync(portrait)) fs.copyFileSync(portrait, path.join(out, 'images', path.basename(portrait)));
+fs.cpSync(path.join(root, 'public', 'images'), path.join(out, 'images'), { recursive: true });
 const requirements = loadCatalog(root);
 fs.writeFileSync(path.join(out, 'requirements.json'), JSON.stringify(requirements, null, 2));
 const reportPath = path.join(root, 'public/evidence.json');
@@ -121,22 +117,11 @@ const report = fs.existsSync(reportPath) ? JSON.parse(fs.readFileSync(reportPath
   ]
 };
 fs.writeFileSync(path.join(out, 'evidence.json'), JSON.stringify(report, null, 2));
-let processPage = renderRequirements(requirements, report)
-  .replaceAll('How this was made', 'How this should be made')
-  .replaceAll('/how-this-was-made.html', '/how-this-should-be-made.html')
-  .replace('<section><div class="section-heading">', '<section id="requirements"><div class="section-heading">')
-  .replace('<section class="section evidence-block">', '<section class="section evidence-block" id="quality-evidence">')
-  .replace('<link rel="stylesheet" href="/site.css">', '<link rel="stylesheet" href="/site.css"><link rel="canonical" href="https://brandonhoule.com/how-this-should-be-made.html"><meta name="robots" content="index,follow">')
-  .replace('</main>', `<section class="section" id="security-suggestions"><p class="eyebrow">SECURITY REVIEW</p><h2>Security suggestions</h2><ul>${(report.securitySuggestions ?? []).map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul><p class="note">These are general owner-reviewable suggestions; detailed scanner evidence remains in CI artifacts.</p></section><section class="section log-section" id="commits"><p class="eyebrow">REPOSITORY HISTORY</p><h2>Development record.</h2><p class="section-lede">Commits reachable from the production branch. Each entry links to the exact revision; author email and CI logs are not published.</p><ol class="commit-list" id="commit-list">${renderCommitList(commits)}</ol></section></main>`);
-processPage = applySiteShell(processPage, 'process');
-fs.writeFileSync(path.join(out, 'how-this-should-be-made.html'), processPage);
+
 fs.mkdirSync(path.join(out, 'manual-test-cases'), { recursive: true });
 fs.writeFileSync(path.join(out, 'manual-test-cases.csv'), renderManualCasesCsv(manualCases));
 fs.writeFileSync(path.join(out, 'manual-test-cases.md'), renderManualCasesMarkdown(manualCases));
 fs.writeFileSync(path.join(out, '_redirects'), [
-  '/how-this-was-made.html /how-this-should-be-made.html 301',
-  '/requirements.html /how-this-should-be-made.html#requirements 301',
-  '/evidence.html /how-this-should-be-made.html#quality-evidence 301',
   '/downloads/Brandon-Houle-AI-Enablement-Resume.pdf /downloads/Brandon-Houle-Resume.pdf 301',
   '/blog.html /blog/ 301',
   '/contact.html /contact/ 301'

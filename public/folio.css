@@ -1,0 +1,164 @@
+.folio-banner .art-0{background-image:url(/images/folio-0.png);background-size:266.83046683046683% auto;background-position:right 4.640582347588717%;aspect-ratio:407/349;width:37.476979742173114%}
+.folio-banner .art-1{background-image:url(/images/folio-0.png);background-size:248.512585812357% auto;background-position:right 80.18575851393189%;aspect-ratio:437/479;width:40.23941068139963%}
+.folio-banner .art-2{background-image:url(/images/folio-1.png);background-size:262.95399515738495% auto;background-position:right 4.615384615384616%;aspect-ratio:413/343;width:38.02946593001841%}
+.folio-banner .art-3{background-image:url(/images/folio-1.png);background-size:282.8125% auto;background-position:right 64.19529837251356%;aspect-ratio:384/342;width:35.35911602209944%}
+.folio-banner .art-4{background-image:url(/images/folio-2.png);background-size:252.5581395348837% auto;background-position:right 4.6028880866426%;aspect-ratio:430/340;width:39.59484346224678%}
+.folio-banner .art-5{background-image:url(/images/folio-2.png);background-size:237.636761487965% auto;background-position:right 63.2952691680261%;aspect-ratio:457/222;width:42.081031307550646%}
+.folio-banner .art-6{background-image:url(/images/folio-3.png);background-size:213.77952755905514% auto;background-position:right 4.71253534401508%;aspect-ratio:508/387;width:46.77716390423573%}
+.folio-banner .art-7{background-image:url(/images/folio-3.png);background-size:250.23041474654377% auto;background-position:right 73.45971563981043%;aspect-ratio:434/393;width:39.963167587476974%}
+.folio-banner .art-8{background-image:url(/images/folio-4.png);background-size:231.55650319829425% auto;background-position:right 4.7272727272727275%;aspect-ratio:469/348;width:43.18600368324125%}
+.folio-banner .art-9{background-image:url(/images/folio-5.png);background-size:253.73831775700936% auto;background-position:right 4.644808743169399%;aspect-ratio:428/350;width:39.41068139963168%}
+.folio-banner .art-10{background-image:url(/images/folio-5.png);background-size:226.25000000000003% auto;background-position:right 71.56048014773776%;aspect-ratio:480/365;width:44.19889502762431%}
+body:not(.home-page) .home-header,body.home-page .home-header{min-height:0;padding:6px 2.7%;gap:1.5vw;align-items:center}
+@media(min-width:900px){
+body .home-header .home-brand .brand-role,body .home-header .home-brand .brand-divider{display:block}
+body .home-header .home-brand .brand-role{font-size:clamp(9px,1vw,14px);letter-spacing:.18em}
+body .home-header .home-brand .brand-name{font-size:clamp(22px,2.4vw,34px)}
+body .home-header .home-nav{flex-wrap:nowrap;gap:2vw}
+body .home-header nav.home-nav a{font-size:clamp(12px,1.28vw,17px)}
+}
+body main:has(.folio-banner) .folio-banner{position:relative;display:flex;align-items:center;overflow:hidden;background:#041a30;padding:2.6vw 4.6vw;min-height:32vw}
+body main .folio-banner>div:first-child{position:relative;z-index:1;width:60%}
+body main .folio-banner h1{font-size:clamp(32px,4.35vw,74px);line-height:1.03;letter-spacing:-.045em;margin:1.3vw 0}
+body main .folio-banner p{font-size:clamp(16px,1.95vw,30px);line-height:1.23;max-width:94%}
+body .folio-banner small{font-size:clamp(11px,1.15vw,16px)}
+.folio-banner .folio-art{position:absolute;right:0;top:50%;transform:translateY(-50%);max-width:none;mix-blend-mode:normal;mask-image:linear-gradient(90deg,transparent,#000 10%),linear-gradient(transparent,#000 4% 96%,transparent);mask-composite:intersect}
+body .folio-banner:has(.art-1){min-height:44vw}
+body .folio-banner:has(.art-1)>div:first-child{width:50%}
+body .folio-banner:has(.art-5){min-height:21vw}
+body .folio-banner:has(.art-5) h1{font-size:6vw}
+body .folio-banner:is(:has(.art-5),:has(.art-4)) small,.folio-actions:empty,.blog-index .folio-banner p{display:none}
+body .folio-banner:has(.art-4) h1{font-size:3.8vw}
+body .folio-banner:has(.art-3) h1,body .folio-banner:has(.art-7) h1{font-size:3.85vw}
+body .folio-banner:has(.art-6)>div:first-child{width:52%}
+body .folio-banner:has(.art-0) h1{font-size:4.1vw}
+body main:has(.folio-banner)>#overview{width:95%;margin:1.6vw auto 3vw}
+body #overview h2{margin-left:2%;font-size:3.4vw}
+body .folio-grid a{padding:2vw 1.6vw 2vw 2.6vw;gap:1vw}
+body .folio-grid strong{font-size:2.1vw;letter-spacing:-.03em}
+body .folio-grid p{font-size:1.55vw;line-height:1.35}
+body .folio-grid b{font-size:2.5vw}
+@media(min-width:900px){.folio-grid{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.folio-grid{display:flex}.folio-grid a{flex:1;min-width:0}.recruiter-guide .folio-grid a{display:flex;flex-direction:column}.recruiter-guide .folio-grid span{position:absolute;right:12px}.recruiter-guide .folio-grid strong{font-size:1.8vw}}
+.cv-grid,.folio-contact{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.cv-grid>div{min-width:0}
+.cv-grid>div+div,.folio-contact form{border-left:1px solid #009cff;padding-left:3vw}
+body .resume-page .cv-grid h2,.folio-contact h2{font:700 clamp(26px,3.1vw,44px) Georgia;letter-spacing:-.03em;text-transform:none;color:#07162e;margin:0 0 24px}
+.cv-grid>div:first-child .resume-section{padding:0;margin:0;border:0;background:transparent;box-shadow:none}
+body .cv-grid>div:first-child p{font:clamp(16px,1.8vw,23px)/1.45 Arial}
+body .cv-group{margin:14px 0;background:#fff;border:1px solid #ddd;border-radius:10px;box-shadow:0 4px 10px #08183012;padding:14px}
+body .cv-group>summary{font:700 1.35rem Georgia;color:#07162e;cursor:pointer}
+.cv-grid:has(.cv-group[open]){display:block}
+.cv-grid:has(.cv-group[open])>div+div{border:none;padding:0;margin-top:30px}
+.folio-contact{grid-template-columns:32% 1fr}
+body .folio-contact .contact-form{background:transparent;box-shadow:none;gap:16px;padding-top:0}
+body .folio-contact form input,body .folio-contact form textarea{border:1px solid #09203b;background:transparent;border-radius:6px;padding:11px 18px}
+body .folio-contact form textarea{min-height:125px}
+body .folio-contact button{width:100%}
+.blog-empty span{display:block;font:1.2rem/1.4 Arial;max-width:500px;margin:16px auto}
+.blog-empty:before{content:'▤';display:block;font-size:64px;margin-bottom:20px}
+@media(min-width:900px){
+.home-page .mockup-hero-copy{max-width:64vw}
+.home-page .mockup-hero-copy h1{font-size:4.05vw;letter-spacing:-.045em}
+.home-page .mockup-intro{font-size:1.55vw;max-width:48vw}
+.home-page .selected-work-grid{grid-template-columns:repeat(3,1fr)}
+.home-page .card-copy{display:contents}
+.home-page .card-copy small{grid-column:1/-1;padding-left:10px}
+.home-page .card-copy strong,.home-page .home-shortcuts strong{font-size:1.65vw}
+}
+@media(max-width:899px){
+body main .folio-banner{flex-direction:column}
+body main .folio-banner>div:first-child,body main .folio-banner:has(.folio-art)>div:first-child{width:100%}
+body main .folio-banner .folio-art{position:static;transform:none;width:70%;max-width:360px}
+body main .folio-banner:has(.folio-art) h1,body #overview h2{font-size:clamp(28px,6vw,44px)}
+body .folio-grid a{padding:20px 22px 20px 30px;gap:12px}
+body .folio-grid strong,body .folio-grid b{font-size:21px}
+body .folio-grid p{font-size:16px}
+.cv-grid,.folio-contact{grid-template-columns:1fr}
+.cv-grid>div+div,.folio-contact form{border:none;padding:0}
+}
+@media print{body .cv-grid{display:block}.cv-group>summary,.home-header,.site-footer{display:none}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.folio-symbol{display:inline-block;width:clamp(36px,4.8vw,68px);aspect-ratio:1;mix-blend-mode:multiply;flex-shrink:0}
+body .cv-group>summary{display:flex;align-items:center;gap:20px;list-style:none}
+.cv-group summary .folio-symbol{width:32px}
+.cv-group>summary:after{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-left:auto;margin-right:10px}
+.cv-group[open]>summary:after{transform:rotate(225deg)}
+body .cv-grid h2:after{display:block;content:"";width:65px;height:3px;background:#159fff;margin:14px 0}
+body .folio-banner .art-4{clip-path:inset(0 0 0 6%);mask-image:linear-gradient(90deg,transparent 6%,black 14%)}
+body .folio-banner .art-3{width:51%;aspect-ratio:554/342;background-size:196.03% auto;background-position:right 64.2%;clip-path:polygon(0 0,100% 0,100% 100%,10% 100%,10% 80%,23% 80%,23% 66%,0 66%)}
+body .folio-banner .art-1{mask-image:linear-gradient(90deg,transparent,#000 18%);width:40%}
+body .folio-banner .art-0{width:39%;background-size:256% auto}
+body main .folio-banner:has(.art-5){padding-block:1vw}
+body .folio-banner:has(.art-5) .folio-actions{display:none}
+body .folio-contact form{border:0;border-left:1px solid #039dff;border-radius:0}
+@media(min-width:900px){
+body main .folio-banner:has(.art-0)>div:first-child{width:65%}
+body main .folio-banner:has(.art-0) h1{font-size:3.9vw}
+body main .folio-banner:has(.art-3)>div:first-child{width:49%}
+body main .folio-banner:has(.art-3) h1{font-size:3.5vw}
+body main .folio-banner:has(.art-3) p{font-size:1.5vw}
+body .folio-banner:has(.art-3) .folio-actions a{padding:10px 12px;font-size:1.3vw}
+body .folio-banner:has(.art-7)+#overview .folio-grid strong{font-size:1.7vw}
+body .folio-banner:has(.art-7)+#overview .folio-grid a{grid-template-columns:auto 1fr}
+body .folio-banner:has(.art-7)+#overview .folio-grid span{display:none}
+.home-page .mockup-hero{min-height:41vw;padding:5.4vw 4vw 1.35vw}
+.home-page .mockup-hero-copy{max-width:67vw}
+.home-page .mockup-hero-copy h1{font-size:3.72vw;max-width:none;line-height:1.03;margin:0 0 .85vw}
+.home-page .mockup-kicker{margin-bottom:1vw}
+.home-page .hero-portrait{top:0;right:0;width:32vw;height:32vw}
+.home-page .mockup-hero:before{background:linear-gradient(90deg,#091b32 50%,transparent 84%),linear-gradient(0deg,#091b32 12%,transparent 45%)}
+.home-page .work-design{width:66vw;gap:1vw;margin-top:2vw}
+.home-page .work-row{grid-template-columns:1fr 7vw 1fr;gap:.5vw}
+.home-page .work-tile{padding:.7vw 1.5vw;min-height:5.3vw;gap:1.4vw}
+.home-page .work-tile strong{font-size:1.65vw}
+.home-page .work-tile svg{width:3.6vw;height:3.6vw;flex-basis:3.6vw}
+.home-page .mockup-actions{margin-top:1vw}
+.home-page .mockup-button{min-height:3vw;padding:.6vw 1.5vw;font-size:1.35vw}
+}
+@media(max-width:899px){body main .folio-banner .folio-art{width:78%}}
+.folio-symbol{fill:none;stroke:#07152b;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;height:auto}
+body .folio-banner .art-3{clip-path:none;mask-image:linear-gradient(90deg,transparent,black 12%),linear-gradient(transparent,black 7%,black 92%,transparent),radial-gradient(ellipse 33% 26% at 2% 76%,transparent 67%,black 100%);mask-composite:intersect}
+@media(min-width:900px){
+.home-page .hero-portrait{top:24px}
+.home-page .work-tile strong{font-size:1.53vw}
+.home-page .work-tile{gap:1vw;padding:.65vw 1.2vw}
+.home-page .mockup-hero{padding-top:max(70px,5.4vw)}
+body .folio-grid .folio-symbol{width:4.3vw}
+body .folio-banner:has(.art-7)+#overview .folio-symbol{width:3.3vw}
+}
+.first-90-page .folio-grid strong small{display:block;white-space:nowrap;font:600 .8em Arial;margin-top:5px}
+body main .folio-contact form.contact-form{display:flex;flex-direction:column;gap:15px}
+body main .folio-contact form.contact-form :is(input,textarea){margin:0}
+body .cv-grid .resume-section h2{display:block}
+body .blog-index .blog-empty{color:#08172d}
+body main .folio-banner:has(.art-5):first-child{min-height:21vw;padding-block:2vw}
+body main .folio-banner:has(.art-5) .folio-actions:empty{display:none}
+body .folio-banner .art-5{max-height:21vw}
+@media(max-width:899px){body .folio-banner .art-5{max-height:none}}
