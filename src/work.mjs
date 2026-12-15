@@ -1,4 +1,5 @@
 import {phaseOverview,phaseNote} from './ai-phases.mjs';
+import {decisionNotes} from './luna-decisions.mjs';
 import {illustration} from './illustration.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,10 +35,10 @@ export function buildWork(out){
     return;
    }
    const sample=slug==='brief'?fields:fields.slice(0,2);
-   const takeaway={strategy:'I would fund visibility into request status before investing in automated replies.',brief:'I would authorize a limited replay and keep all live replies with the service team.',governance:'The person who can make a commitment should be the one who approves it.',roadmap:'If a clear status field solves the problem, I would stop there.',vendor:'A strong demo cannot compensate for an unresolved access issue.',dashboard:'A faster reply means little if employees have to ask again.',skills:'I want to see a reviewer challenge an answer that sounds convincing.',incident:'I would pause outbound replies before investigating the scope of the error.',operating:'The service team needs a way to turn repeated corrections into product changes.',board:'Expansion can wait until we know whether employees get an answer they can use.'}[slug];
+   const takeaway={strategy:'I would fund visibility into request status before investing in automated replies.',brief:'I would check whether clear status information solves the problem before funding AI drafts.',governance:'The person who can make a commitment should be the one who approves it.',roadmap:'If a clear status field solves the problem, I would stop there.',vendor:'A strong demo cannot compensate for an unresolved access issue.',dashboard:'A faster reply means little if employees have to ask again.',skills:'I want to see a reviewer challenge an answer that sounds convincing.',incident:'I would pause outbound replies before investigating the scope of the error.',operating:'The service team needs a way to turn repeated corrections into product changes.',board:'Expansion can wait until we know whether employees get an answer they can use.'}[slug];
    const tag=slug==='brief'?'Sample decision brief':'Selected excerpt';
    const context='Illustrative scenario · A service team wants to reduce repeat requests for status updates.';
-   page(url(i),title,desc,head(tag,title,takeaway,`<small>Context</small><p>${context}</p><a href="/how-i-work/">How I approach the work →</a>`)+`<div class="w-sample">${sample.map(([heading,copy])=>`<section><h2>${heading}</h2><p>${copy}</p></section>`).join('')}</div><div class="w-buttons"><a href="/resources/">← All examples</a><a href="/contact/#contact-form">Discuss a challenge with me →</a></div>`);
+   page(url(i),title,desc,head(tag,title,takeaway,`<small>Context</small><p>${context}</p><a href="/how-i-work/">How I approach the work →</a>`)+`<div class="w-sample">${sample.map(([heading,copy])=>`<section><h2>${heading}</h2><p>${copy}</p></section>`).join('')}</div>${decisionNotes(slug)}<div class="w-buttons"><a href="/resources/">← All examples</a><a href="/contact/#contact-form">Discuss a challenge with me →</a></div>`);
    return;
   }
  const label=i<2?'Answer from evidence':i===2?'Illustrative inputs':'Illustrative service team example';
@@ -45,3 +46,4 @@ export function buildWork(out){
  const body=fields.map((f,n)=>`<label>${i<2?f:f[0]}${i<2?`<select name="q${n}"><option>Unknown</option><option>Yes</option><option>No</option></select>`:i===2?`<input name="q${n}" type="number" min="0" step="${n===0?1:'any'}" max="${n===3?100:1000000000}" required value="${f[1]}">`:`<textarea name="q${n}" rows="4">${f[1]}</textarea>`}</label>`).join('');
  page(url(i),title,desc,head(`Examples of My Work · ${seq(i)}`,title,desc,`<small>${label}</small><p>${i===2?'Annual cash ROI uses avoided spending only. Time saved is shown separately.':i<2?'An unknown answer flags a question to investigate. This is a planning aid, not certification.':'Edit the sample or clear it to start your own worksheet.'}</p>${more}`)+`<p>Changes stay in this tab until you leave or reload. Download a copy to keep your work. Use nonconfidential details only.</p><form id="worksheet" data-tool="${slug}"><div class="w-fields">${body}</div><output aria-live="polite"></output><div class="w-buttons"><button type="button" id="save">Download notes (.txt)</button><button type="button" id="print">Print / Save PDF</button>${i>2?'<button type="button" id="clear">Clear sample</button>':''}<button type="reset">Reset</button></div></form><a href="/resources/">← All examples</a>`);});
 }
+

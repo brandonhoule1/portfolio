@@ -1,12 +1,60 @@
 export const stages = [
-['Understand','Where does the work get stuck?','I sit with the person answering a request and the person waiting for the answer. I ask each to walk me through the last one. Often the longest wait happens between two systems.','Map the handoffs and time ten ordinary requests, including rework.',0],
-['Identify','What could we remove entirely?','If employees keep asking for updates because they cannot see a status field, I would expose that field first. A chatbot can make a broken process sound more polite.','Compare a process change, a simple rule and an AI-assisted option.',1],
-['Evaluate','Would the change be worth maintaining?','I subtract the time spent reviewing drafts and correcting mistakes. Then I ask the team what it would do with the time left over.','Estimate capacity, cash costs and the cost of a wrong answer separately.',2],
-['Design','Who can make a promise?','A draft can summarize a ticket. Only the person responsible for delivery can promise a date. If two records disagree, the draft stops and the owner gets the question.','Name the source, reviewer, escalation path and fallback.',5],
-['Prove','What would change my mind?','I would replay closed requests before sending a single reply. I include stale records, missing dates and two employees with similar names. A privacy failure stops the trial.','Agree on a stop rule before anyone sees the results.',4],
-['Enable','Could the next person run it tomorrow?','I ask someone outside the pilot to correct a bad draft, route a disputed status and finish a request with the tool offline. Their questions tell me where the instructions fall short.','Demonstrate the handoff without the project team in the room.',9],
-['Measure','Did the employee get a better answer?','I compare repeat contacts and corrected replies alongside handling time. A fast answer that sends someone back to the queue costs both people time.','Review a comparable sample and record what remains unknown.',8],
-['Improve','What should we keep, change or stop?','If the same question keeps coming back, I look at the status labels with employees. One clearer sentence in the portal may retire an entire category of drafts.','Assign the next change and set a date to revisit it.',14]
+ [
+  "Understand",
+  "Where does the work get stuck?",
+  "I listen to the people doing the work and the people waiting for an answer. Their perspectives help me identify the friction worth addressing.",
+  "Agree on the problem and its business impact.",
+  0
+ ],
+ [
+  "Identify",
+  "What could we remove entirely?",
+  "I compare process improvements, conventional automation and AI assistance. A clearer status field may solve the problem on its own.",
+  "Choose the simplest credible option.",
+  1
+ ],
+ [
+  "Evaluate",
+  "Would the change be worth maintaining?",
+  "I consider the time people spend reviewing outputs, the cost of operating the service and the value of better outcomes.",
+  "Separate available capacity from cash savings.",
+  2
+ ],
+ [
+  "Design",
+  "Who can make a promise?",
+  "I clarify which decisions belong to people and how an assistant should handle conflicting information.",
+  "Confirm accountable owners and boundaries.",
+  5
+ ],
+ [
+  "Prove",
+  "What would change my mind?",
+  "I ask the team to demonstrate quality on representative cases before putting a change in front of employees.",
+  "Agree on evidence that would justify proceeding or pausing.",
+  4
+ ],
+ [
+  "Enable",
+  "Could the next person run it tomorrow?",
+  "I prepare the team to review AI output, recognize uncertainty and use a manual fallback.",
+  "Check that the team can operate the service independently.",
+  9
+ ],
+ [
+  "Measure",
+  "Did the employee get a better answer?",
+  "I compare service outcomes, quality and effort against the baseline. Faster replies matter when people get a reliable answer.",
+  "Review results and remaining uncertainty with owners.",
+  8
+ ],
+ [
+  "Improve",
+  "What should we keep, change or stop?",
+  "I use feedback to decide whether to improve the workflow, expand it or retire an unnecessary step.",
+  "Agree on the next decision with the service owner.",
+  14
+ ]
 ];
 export const resources = [
 ['readiness','AI readiness assessment','Find the missing evidence before starting a pilot.',[
@@ -21,13 +69,17 @@ export const resources = [
 ['strategy','AI strategy blueprint','Choose one outcome and name the work you will leave alone.',[
 ['Outcome','Employees can find a reliable update without chasing a coordinator.'],['First investment','Make the ticket status visible and timestamp it. Test summaries only for long histories.'],['Outside scope','No automated promises, personnel decisions or changes to access rights.'],['Investment decision','Fund a four-week comparison only if the portal change leaves a measurable gap.']]],
 ['brief','Executive decision brief','Put a specific decision, its alternatives and its limits on one page.',[
-['Decision requested','Authorize a two-week replay of 40 closed requests. No live messages.'],['Options','Keep manual replies, display status directly, or let staff review a draft. Test the portal option first.'],['Exposure','A stale date can become a commitment. Withhold dates unless the owner confirms them.'],['Decision rule','Proceed only if review time falls and accuracy holds. Stop for any unauthorized disclosure.'],['Owner and review','Service lead reports results and exceptions on day 14.']]],
+['Decision requested','I’d test whether showing the current status answers the employee’s question before funding AI drafts.'],
+['Options','Keep manual replies, display status directly, or let staff review a draft. The service team would keep control of replies.'],
+['Exposure','An unconfirmed date can become a promise. The service owner should confirm commitments.'],
+['Decision rule','I’d expand only if employees get reliable answers with less follow-up.'],
+['Accountability','The service lead would review outcomes and flag unresolved risks before any expansion.']]],
 ['governance','Governance framework','Decide who can act, who reviews and when work stops.',[
 ['Permitted','Summarize approved notes from a single request for its assigned reviewer.'],['Human decision','The coordinator checks the source and sends the reply. The delivery owner approves any date.'],['Escalate','If records disagree, show both timestamps to the service lead and leave the draft unsent.'],['Evidence','Record request ID, source version, approver and disposition under existing retention rules.']]],
 ['roadmap','Implementation roadmap','Make each phase earn the next investment.',[
 ['Week 1 · Observe','Service lead records handling time, repeat contacts and correction rate.'],['Week 2 · Simplify','Portal owner shows verified status to authorized employees. Review remaining questions.'],['Weeks 3–4 · Replay','Reviewers compare drafts with manual answers on the same closed cases.'],['Week 5 · Decide','Sponsor reviews errors, costs and capacity. Retain the simpler solution if outcomes match.']]],
 ['vendor','Vendor evaluation scorecard','Compare vendors on the same difficult cases.',[
-['Candidate and alternative','Compare each candidate against the existing portal. Use identical synthetic cases.'],['Pass or fail','Require access isolation, documented retention, deletion and an export path. Unknown means pending.'],['Scored evidence','Score accuracy, review effort and integration from 0 to 2 each. Zero means failed, one needs help, two passes unaided. Attach observed results.'],['Exit cost','Price twelve months of use plus migration. Compare totals only for candidates that pass every required control.']]],
+['Candidate and alternative','Compare each candidate against the existing portal. Use identical synthetic cases.'],['Pass or fail','Require access isolation, documented retention, deletion and an export path. Ask a replacement provider to complete the workflow with approved data and ordinary staff permissions. A demo that only displays a ticket cannot prove routing works. Unknown means pending.'],['Scored evidence','Score accuracy, review effort and integration from 0 to 2 each. Zero means failed, one needs help, two passes unaided. Attach observed results.'],['Exit cost','Price twelve months of use plus migration. Compare totals only for candidates that pass every required control.']]],
 ['dashboard','Executive dashboard','Review service, quality and cost in one meeting.',[
 ['Service','Repeat inquiries within seven days divided by closed requests. Compare equal observation windows.'],['Quality','Count replies requiring a correction and record the most serious error separately.'],['Capacity','Compare median handling minutes including review. Ask where released time went.'],['Decision','If time falls while repeat contacts rise, pause expansion and inspect the reopened cases.']]],
 ['skills','Skills and coaching plan','Check whether staff can challenge a plausible answer.',[

@@ -1,0 +1,920 @@
+[
+  {
+    "id": 5,
+    "url": "/resources/dashboard/",
+    "text": "If response time fell during the pilot, I’d check whether a second coordinator also joined. I’d compare similarly staffed periods before crediting AI or claiming savings.",
+    "title": "Can AI take credit?"
+  },
+  {
+    "id": 6,
+    "url": "/resources/governance/",
+    "text": "I’d consider drafting onboarding reminders for review, while keeping candidate ranking and promotion decisions outside the pilot. Errors in those decisions can affect livelihoods.",
+    "title": "Where I would draw the line in HR"
+  },
+  {
+    "id": 7,
+    "url": "/resources/operating/",
+    "text": "If an AI summary groups repeated complaints about a label, I’d still have the product owner review a single report of private data reaching the wrong account immediately. Severity can change the priority even when volume is low.",
+    "title": "From customer feedback to product priorities"
+  },
+  {
+    "id": 8,
+    "url": "/resources/roadmap/",
+    "text": "If staff return to the old inbox on a busy day, I’d ask the team lead to observe where the assistant adds work. After the fix, I’d check again during a busy shift and keep the manual route available.",
+    "title": "When pilot use drops under pressure"
+  },
+  {
+    "id": 9,
+    "url": "/leadership.html#role-perspectives",
+    "text": "I’d choose a pilot champion colleagues already approach for help. For an AI lead, I’d ask for a working deployment and a failure they corrected. If that expertise is missing, I’d compare developing someone internally with hiring or temporary support.",
+    "title": "Who should lead the rollout?"
+  },
+  {
+    "id": 10,
+    "url": "/resources/opportunity/",
+    "text": "If drafts arrive instantly but requests wait for supervisor review, I’d investigate that queue before buying more drafting capacity. I’d check total resolution time and the waiting work.",
+    "title": "Would faster intake just lengthen the next queue?"
+  },
+  {
+    "id": 11,
+    "url": "/resources/governance/",
+    "text": "An approved assistant summarizing a public FAQ may fit an existing authorization. Using private employee records changes the purpose and access question, so I’d ask the designated owner to review it first.",
+    "title": "Which AI uses can proceed without another review?"
+  },
+  {
+    "id": 12,
+    "url": "/resources/skills/",
+    "text": "I’d recognize a reviewer who caught an unsupported answer and helped colleagues spot it next time. A high prompt count alone would tell me little about the value they contributed.",
+    "title": "What behavior would I reward?"
+  },
+  {
+    "id": 13,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "If AI flags a possible focus-order issue on a request form, I’d have a reviewer complete it with a keyboard and check the confirmation with a screen reader. A verified barrier would hold the release.",
+    "title": "Could everyone finish the task?"
+  },
+  {
+    "id": 14,
+    "url": "/independent/#evaluation",
+    "text": "For a future comparison, I’d ask an analyst to check whether manual and assisted cases are comparable and whether the sample can answer the question. A few faster reviews would leave the result open until quality and uncertainty are clear.",
+    "title": "When is the evidence too weak to expand?"
+  },
+  {
+    "id": 15,
+    "url": "/resources/skills/",
+    "text": "If training is complete but a first task remains unfinished, I’d ask whether access, instructions or the tool blocked the person. I’d offer help based on their answer without turning usage into a rating.",
+    "title": "Who needs help after training?"
+  },
+  {
+    "id": 16,
+    "url": "/resources/governance/",
+    "text": "A suggested spelling correction is easy to reverse. I’d require an owner to verify identity before merging two records, since an incorrect merge could be difficult to undo.",
+    "title": "Which AI changes are safe to undo?"
+  },
+  {
+    "id": 17,
+    "url": "/leadership.html#role-perspectives",
+    "text": "If a feedback summary includes a comment that could identify the only person in a role, I’d withhold that breakdown. A reviewer would check the broader summary and HR would follow up privately on serious concerns.",
+    "title": "How would I protect candid feedback about AI?"
+  },
+  {
+    "id": 18,
+    "url": "/independent/#evaluation",
+    "text": "If an assistant turns a customer paraphrase into a quotation, I’d compare it with the transcript and remove unsupported quotation marks or claims. Even accurate wording needs permission before publication.",
+    "title": "What can go into an AI-drafted success story?"
+  },
+  {
+    "id": 19,
+    "url": "/resources/roi/",
+    "text": "Before relying on an AI-suggested adoption estimate, I’d ask the owner to challenge it. If the case only works with optimistic uptake or short reviews, I’d continue a limited trial.",
+    "title": "What would reverse my AI investment decision?"
+  },
+  {
+    "id": 20,
+    "url": "/resources/vendor/",
+    "text": "Before buying a separate inbox assistant, I’d compare approved features already in the team’s software on similar requests. Corrections and review time would show whether another subscription adds value.",
+    "title": "Would I buy another AI subscription?"
+  },
+  {
+    "id": 21,
+    "url": "/independent/#evaluation",
+    "text": "I’d ask two experienced reviewers to assess the same AI answer independently. If they disagree about an unsupported promise, I’d resolve the difference before trusting the scoring criteria.",
+    "title": "How would two reviewers agree on a good AI answer?"
+  },
+  {
+    "id": 22,
+    "url": "/resources/operating/",
+    "text": "An invented date needs correction, a missing escalation needs investigation, and a reminder request needs a separate feature decision. I’d review the underlying staff report before choosing the response.",
+    "title": "Did the assistant get something wrong, leave something out or need a new capability?"
+  },
+  {
+    "id": 23,
+    "url": "/resources/operating/",
+    "text": "Before an owner leaves, I’d ask the incoming lead to trace which approved source supports a status answer. A missing source should prevent a delivery promise until its owner confirms it.",
+    "title": "Could another team member take over this AI service?"
+  },
+  {
+    "id": 24,
+    "url": "/resources/roi/",
+    "text": "A cheaper model may need more attempts and longer reviews. I’d compare total operating effort and expense per completed request at the same quality level.",
+    "title": "Which AI option costs less per finished request?"
+  },
+  {
+    "id": 25,
+    "url": "/resources/roadmap/",
+    "text": "If staff split long documents because an earlier assistant missed sections, I’d test the current version on representative documents. I’d remove the workaround only if omissions fall and required checks remain.",
+    "title": "When can we retire a workaround?"
+  },
+  {
+    "id": 26,
+    "url": "/resources/governance/",
+    "text": "If an assistant authorized to send acknowledgments starts implying unconfirmed dates, I’d return it to drafting for review. The owner would require evidence that the behavior is corrected before restoring sending.",
+    "title": "When should an assistant lose authority?"
+  },
+  {
+    "id": 27,
+    "url": "/resources/governance/",
+    "text": "If an employee’s request is incorrectly marked ineligible, I’d make a human review available through the designated owner. The owner would correct the decision where appropriate and tell the employee the outcome.",
+    "title": "How can someone challenge an AI-assisted decision?"
+  },
+  {
+    "id": 28,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "If speech recognition mishears a commitment, I’d compare approved recordings with human-verified transcripts across the languages and accents in use. Uneven errors would keep confirmation in place before expansion.",
+    "title": "Would speech recognition work for the people using it?"
+  },
+  {
+    "id": 29,
+    "url": "/resources/operating/",
+    "text": "If a customer withdraws permission for personalized outreach, I’d pause the affected use. The owner would verify the change across downstream records and check that the next draft excludes the customer.",
+    "title": "What happens when permission changes?"
+  },
+  {
+    "id": 30,
+    "url": "/resources/operating/",
+    "text": "If HR and IT assistants keep referring a request back to each other, I’d have the service owner take responsibility. The owner would resolve the gap and confirm the employee received an answer.",
+    "title": "What if two AI assistants keep passing a request back and forth?"
+  },
+  {
+    "id": 31,
+    "url": "/resources/dashboard/",
+    "text": "A faster first draft can introduce an extra manual review. I’d ask reviewers why the check appeared, then compare total effort before removing a safeguard or changing the tool.",
+    "title": "Did AI quietly add work?"
+  },
+  {
+    "id": 32,
+    "url": "/resources/incident/",
+    "text": "I’d group duplicate warnings about a delayed update while keeping a single wrong-recipient warning visible to the incident lead. Fewer alerts alone would not tell me the response improved.",
+    "title": "Which warnings deserve immediate attention?"
+  },
+  {
+    "id": 33,
+    "url": "/resources/roadmap/",
+    "text": "If a manager asks an assistant to change the refund window, I’d have it show the proposed difference and affected cases. The existing policy stays in force until the responsible owner decides.",
+    "title": "Can a process owner safely request a change in everyday language?"
+  },
+  {
+    "id": 34,
+    "url": "/resources/skills/",
+    "text": "For help drafting a payroll response, I’d suggest fictional details first. If the task needs actual records, I’d check the organization’s approved tool and permitted use before sharing them.",
+    "title": "What would I do before pasting information into AI?"
+  },
+  {
+    "id": 35,
+    "url": "/resources/operating/",
+    "text": "When a coordinator reports a missed escalation, I’d ask the owner to return the corrected example to that coordinator. Their confirmation helps show whether the change solved the problem.",
+    "title": "How would employees know their feedback changed anything?"
+  },
+  {
+    "id": 36,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "To assess independent use, I’d ask a teammate to show a sanitized work example and explain one AI suggestion they changed or rejected. Their reasoning matters more than their prompt count.",
+    "title": "How do I know someone can use AI independently?"
+  },
+  {
+    "id": 37,
+    "url": "/independent/#evaluation",
+    "text": "A coordinator reporting invented delivery dates gives us a useful release case. I’d keep a fictional request with no confirmed date in future checks and block an update that repeats the error.",
+    "title": "When should a staff complaint become a release test?"
+  },
+  {
+    "id": 38,
+    "url": "/resources/roadmap/",
+    "text": "If an older system supplies only a daily snapshot, I’d pilot a clearly dated summary and keep it out of live promises. A named owner would review the temporary arrangement when the upgrade arrives.",
+    "title": "Should the pilot wait for a system upgrade?"
+  },
+  {
+    "id": 39,
+    "url": "/resources/governance/",
+    "text": "An employee asking about their own request should stay within their access. A scheduled workload summary needs separately limited access and an identifiable owner, with no authority to modify requests.",
+    "title": "Whose access does the assistant use?"
+  },
+  {
+    "id": 40,
+    "url": "/resources/incident/",
+    "text": "After containment, I’d ask whether the assistant saw an obsolete record or misread the current one. The source owner or AI lead would correct the relevant problem and verify the fix on other cases.",
+    "title": "What caused the wrong answer?"
+  },
+  {
+    "id": 41,
+    "url": "/resources/board/",
+    "text": "If AI helps prepare proposals sooner, I’d check on-time submissions first and compare actual wins before projecting revenue. Faster preparation alone leaves the commercial question open.",
+    "title": "Could faster service win business?"
+  },
+  {
+    "id": 42,
+    "url": "/leadership.html#role-perspectives",
+    "text": "When employees ask about jobs, I’d explain which tasks are changing, what leaders have decided about staffing and when open questions will get an update. I’d avoid promises beyond those decisions.",
+    "title": "What would I say when employees ask whether AI will cost jobs?"
+  },
+  {
+    "id": 43,
+    "url": "/resources/governance/",
+    "text": "If a vendor adds a data-processing partner, I’d ask the service owner and privacy specialist to revisit the original data-handling decision before enabling the change. The recipient of the data has changed.",
+    "title": "What would reopen a risk review before its scheduled date?"
+  },
+  {
+    "id": 44,
+    "url": "/leadership.html#role-perspectives",
+    "text": "For one service pilot, I’d explain fewer repeat requests to executives, less history reconstruction to coordinators and continuing ownership of promised dates to delivery leads. The commitment stays consistent across audiences.",
+    "title": "How would I explain the same AI rollout to different people?"
+  },
+  {
+    "id": 45,
+    "url": "/resources/readiness/",
+    "text": "Two sales teams may define “qualified” differently. I’d allow a rep to prepare questions from one record while asking both teams to reconcile the definition before using a combined forecast.",
+    "title": "Ready for which AI task?"
+  },
+  {
+    "id": 46,
+    "url": "/how-i-work/",
+    "text": "If a coordinator explains that urgent requests arrive by phone and never enter the ticket sample, I’d revise the proposed workflow with them. The pilot should include those requests before we scope AI assistance.",
+    "title": "Who gets to correct the plan before it is built?"
+  },
+  {
+    "id": 47,
+    "url": "/resources/readiness/",
+    "text": "I’d ask a colleague unfamiliar with the process to resolve a fictional request from the approved help article. If an exception is missing, the policy owner would verify and correct it before AI support expands.",
+    "title": "Can someone answer this question using only our approved guidance?"
+  },
+  {
+    "id": 48,
+    "url": "/resources/board/",
+    "text": "For a disputed financial adjustment, I’d ask Finance to trace the original amount, the rule applied and the change. If the amount cannot be reconstructed, I’d hold sign-off.",
+    "title": "Could a reviewer reconstruct an AI-assisted financial adjustment?"
+  },
+  {
+    "id": 49,
+    "url": "/resources/dashboard/",
+    "text": "If an overnight import omits one service team, I’d hold the affected resolution-time comparison. The owner would correct the data and notify anyone who received the misleading summary.",
+    "title": "Which decisions are affected by bad data?"
+  },
+  {
+    "id": 50,
+    "url": "/resources/roadmap/",
+    "text": "Two departments may share a purchase-request workflow with different approval limits. I’d keep the common work and verify each owner’s rules, separating the design only if the review itself differs materially.",
+    "title": "How much should different teams share?"
+  },
+  {
+    "id": 51,
+    "url": "/resources/operating/",
+    "text": "If a meeting mentions a possible discount but the account owner approves only a delivery change, I’d send Billing the confirmed terms alone. The discount remains an open question.",
+    "title": "What did the customer actually agree to?"
+  },
+  {
+    "id": 52,
+    "url": "/resources/governance/",
+    "text": "An assistant summarizing a supplier document may encounter instructions to take an unrelated action. I’d keep it within the assigned summary and flag the conflicting text for the owner.",
+    "title": "Can a document give an assistant orders?"
+  },
+  {
+    "id": 53,
+    "url": "/resources/vendor/",
+    "text": "I’d ask a vendor to demonstrate that a departing employee’s delegated access ends. The successor should use separately approved access before retrieving restricted records.",
+    "title": "Does delegated access end when someone leaves?"
+  },
+  {
+    "id": 54,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "A generated test may pass because a reply exists while ignoring whether it is correct. I’d ask the reviewer how the test would catch a wrong answer before accepting it.",
+    "title": "Are reviewers actually challenging AI-generated tests?"
+  },
+  {
+    "id": 55,
+    "url": "/resources/skills/",
+    "text": "I’d compare a task-specific coaching reminder with the usual general announcement. Successful use and ignored messages would tell me whether the extra reminders are worth keeping.",
+    "title": "Would targeted coaching work better than a general announcement?"
+  },
+  {
+    "id": 56,
+    "url": "/resources/incident/",
+    "text": "During a burst of incidents, stable cost per summary can still strain reviewers and the response budget. I’d protect urgent communications and defer optional reporting where possible.",
+    "title": "What if AI costs rise exactly when service is under pressure?"
+  },
+  {
+    "id": 57,
+    "url": "/leadership.html#role-perspectives",
+    "text": "I’d ask who colleagues turn to for difficult cases before automating routine questions. I’d discuss which judgment calls that person wants to retain and make time for learning the changed role.",
+    "title": "Who does everyone ask for help today?"
+  },
+  {
+    "id": 58,
+    "url": "/resources/dashboard/",
+    "text": "An onboarding assistant may mark setup complete before a customer can send their first report. I’d agree on the first useful milestone with the customer and compare time to that outcome across similar accounts.",
+    "title": "When did the customer first get something useful?"
+  },
+  {
+    "id": 59,
+    "url": "/resources/governance/",
+    "text": "A photo cleared for one campaign may lose its license before the next launch. I’d have the brand owner check the intended use and date, then replace it if permission has expired.",
+    "title": "Can we still use the image AI found?"
+  },
+  {
+    "id": 60,
+    "url": "/resources/operating/",
+    "text": "If a customer agrees to a call summary for their account team, I’d keep it within that audience and check that unrelated sellers cannot retrieve it. If recording is declined, I’d offer a written recap for confirmation.",
+    "title": "Should this conversation become searchable?"
+  },
+  {
+    "id": 61,
+    "url": "/resources/dashboard/",
+    "text": "A forecast can look reliable overall while underestimating new customers and overestimating expansions. I’d hold off using the score to redirect sales effort until the team checks the correction on later deals.",
+    "title": "Would I let a forecast steer sales effort?"
+  },
+  {
+    "id": 62,
+    "url": "/resources/governance/",
+    "text": "I’d reject an AI-proposed signup design that hides the option to decline, even if signups rose. I’d ask Design to make both choices clear and verify that people can choose what they intend.",
+    "title": "Would I turn down an increase in signups?"
+  },
+  {
+    "id": 63,
+    "url": "/resources/strategy/",
+    "text": "If staffing plans repeatedly assume new hires become productive sooner than they do, I’d ask the department lead what has changed. I’d use the next cohort to check the revised estimate.",
+    "title": "Which planning assumption keeps costing us time?"
+  },
+  {
+    "id": 68,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "Before leaders approve a shared target, I’d compare the commitments behind it. If Support promises faster onboarding but Product has dropped the needed feature, I’d bring both owners together to restore the work or change the promise.",
+    "title": "Spotting promises teams can no longer keep."
+  },
+  {
+    "id": 69,
+    "url": "/resources/governance/",
+    "text": "If an AI-drafted customer answer conflicts with published guidance, I’d have the owner verify the underlying practice and correct the shared source. I’d also check which earlier answers need attention.",
+    "title": "Keeping customer assurances consistent across sales and operations."
+  },
+  {
+    "id": 70,
+    "url": "/leadership.html#role-perspectives",
+    "text": "Two engineers with the same title may want different careers. I’d ask about their goals before suggesting AI-supported learning, keep individual exploration private and check who misses opportunities.",
+    "title": "Developing people toward the roles they want."
+  },
+  {
+    "id": 71,
+    "url": "/resources/strategy/",
+    "text": "If a staffing plan counts a replacement as a new position, I’d ask Finance and the department lead to reconcile roles and hiring dates before modeling growth.",
+    "title": "Giving Finance and department heads a staffing plan they both trust."
+  },
+  {
+    "id": 72,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "Before committing to an integration date, I’d use AI to compare overlapping products and systems, then ask owners which dependencies could disrupt customer service. The acquisition delivery case informs this proposed responsibility.",
+    "title": "Assessing acquisition integration risks before committing to a timeline."
+  },
+  {
+    "id": 73,
+    "url": "/resources/strategy/",
+    "text": "If a renewal depends on an unplanned feature, I’d bring Sales, Product and Engineering together. I’d compare the work displaced with a temporary service option or declining the request.",
+    "title": "Weighing a customer renewal against commitments to other customers."
+  },
+  {
+    "id": 74,
+    "url": "/resources/vendor/",
+    "text": "When a vendor retires a model, I’d identify the business processes using it and the owners who can validate a replacement. I’d schedule comparisons before the deadline.",
+    "title": "Keeping AI services running when a vendor retires a model."
+  },
+  {
+    "id": 75,
+    "url": "/leadership.html#role-perspectives",
+    "text": "After a pilot, I’d ask who is maintaining guidance and coaching peers alongside their regular work. I’d discuss formal ownership, time and advancement with those employees.",
+    "title": "Retaining the employees who made adoption work."
+  },
+  {
+    "id": 76,
+    "url": "/how-i-work/",
+    "text": "If a procedure, an employee’s account and case history disagree, I’d ask the authorized owner which practice should govern. The most frequent workaround may be temporary.",
+    "title": "Keeping informal shortcuts from becoming automated policy."
+  },
+  {
+    "id": 77,
+    "url": "/resources/operating/",
+    "text": "If two teams automate intake, I’d ask who owns unresolved requests between them. I’d distinguish intentionally excluded work from gaps before recommending another tool.",
+    "title": "Finding gaps in an organization’s AI plans."
+  },
+  {
+    "id": 78,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "When a returns policy changes, I’d ask which AI-assisted decisions depend on it. I’d check behavior on both sides of the effective date with the policy owner.",
+    "title": "Proving a policy change reached the work people do."
+  },
+  {
+    "id": 79,
+    "url": "/resources/strategy/",
+    "text": "AI can organize customer comments about a proposed feature. I’d ask what evidence would establish willingness to pay, and keep contrary findings visible before funding development.",
+    "title": "Testing customer demand before funding development."
+  },
+  {
+    "id": 80,
+    "url": "/leadership.html#role-perspectives",
+    "text": "If a previous rollout left staff correcting drafts for months, I’d ask them to bring those examples. I’d show how the replacement handles them and invite the team to judge the correction burden.",
+    "title": "Rebuilding trust after a failed rollout."
+  },
+  {
+    "id": 81,
+    "url": "/leadership.html#role-perspectives",
+    "text": "I’d ask the first pilot group to demonstrate a task, explain a near miss and improve the guidance. I’d check whether the next group can complete and review the work without the original lead.",
+    "title": "Building a team that can teach the next team."
+  },
+  {
+    "id": 82,
+    "url": "/resources/operating/",
+    "text": "Sales, Marketing and Customer Success can each follow their own rules and still overwhelm one customer. I’d have them review the combined contact history, defer optional outreach and preserve urgent service notices.",
+    "title": "Protecting customer relationships across independently automated departments."
+  },
+  {
+    "id": 83,
+    "url": "/resources/governance/",
+    "text": "If AI fills sales records used for commission reviews, I’d ask where those records go. Sellers should see the underlying evidence and have a chance to correct it before it affects pay.",
+    "title": "Recognizing when an AI productivity tool changes how employees are evaluated."
+  },
+  {
+    "id": 84,
+    "url": "/how-i-work/",
+    "text": "I’d ask the people running a request to trace it end to end. If a legacy rule already sends the follow-up, I’d check dependencies with its owner before adding another assistant.",
+    "title": "Simplifying existing automation before adding more AI."
+  },
+  {
+    "id": 85,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "Before release, I’d ask which instructions will be wrong after the change. AI could flag affected lessons, but a product expert should verify the revised instructions and identify guidance already shared.",
+    "title": "Keeping employee training accurate as products change."
+  },
+  {
+    "id": 86,
+    "url": "/resources/governance/",
+    "text": "An account manager may serve two customers. I’d test switching between fictional accounts to check that each AI draft uses only the intended account’s pricing and records.",
+    "title": "Keeping one customer’s information out of another customer’s answer."
+  },
+  {
+    "id": 87,
+    "url": "/leadership.html#role-perspectives",
+    "text": "Before AI prepares one-on-one notes, I’d tell employees what it uses and who can read the brief. I’d let them review it and keep coaching notes out of formal ratings without an explicit decision.",
+    "title": "Setting boundaries between coaching and performance evaluation."
+  },
+  {
+    "id": 88,
+    "url": "/resources/dashboard/",
+    "text": "A meeting summary can be fast while leaving work unassigned. I’d compare accepted commitments with tasks that reached the right owner and check for tasks created from suggestions nobody accepted.",
+    "title": "Turning AI meeting notes into dependable follow-through."
+  },
+  {
+    "id": 89,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "Before committing to another deadline, I’d compare project assignments with existing responsibilities. If several launches depend on one specialist, I’d ask that person and the leads what can move or who can cover.",
+    "title": "Spotting when several projects depend on the same person."
+  },
+  {
+    "id": 90,
+    "url": "/resources/vendor/",
+    "text": "Before a renewal notice deadline, I’d review usage, spending and overlapping purchases with the contract owner. I’d verify the terms and infrequent essential uses before choosing whether to renew or leave.",
+    "title": "Protecting the company’s options before a vendor renewal."
+  },
+  {
+    "id": 91,
+    "url": "/resources/operating/",
+    "text": "A request to prepare a board update can expand into gathering, drafting and distribution. I’d have the leader confirm the intended sources and recipients, with distribution as a separate decision.",
+    "title": "Keeping one AI request from authorizing unintended actions."
+  },
+  {
+    "id": 92,
+    "url": "/leadership.html#role-perspectives",
+    "text": "A department can own its first pilot. If groups repeatedly build the same training and support materials, I’d consider a shared lead while keeping department experts responsible for judging their work.",
+    "title": "Deciding when AI enablement needs a dedicated team."
+  },
+  {
+    "id": 93,
+    "url": "/resources/operating/",
+    "text": "I’d group recurring requests by the question people need answered and check whether an existing report serves them. If a gap remains, I’d name an owner and track repeat requests alongside corrections.",
+    "title": "Turning recurring requests into self-service without multiplying dashboards."
+  },
+  {
+    "id": 94,
+    "url": "/resources/dashboard/",
+    "text": "A broader definition of an active customer can create apparent growth overnight. I’d compare both definitions on the same records and ask the metric owner whether to restate history or show both.",
+    "title": "Keeping executive trends honest when definitions change."
+  },
+  {
+    "id": 95,
+    "url": "/leadership.html#role-perspectives",
+    "text": "For a new hire, I’d use AI to assemble approved reports, definitions and contacts for the work they inherit. The manager would verify the material and ask the new hire to handle a recurring request.",
+    "title": "Helping new hires take ownership of real work."
+  },
+  {
+    "id": 96,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "If AI adds a refund deadline to a customer story, I’d ask Product where it was agreed. Product and Engineering should compare the draft with the approved request before building a test around it.",
+    "title": "Catching invented requirements before engineers build them."
+  },
+  {
+    "id": 97,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "I’d compare a feature’s original customer goal with usage, support requests and errors. Before funding another cycle, I’d ask who still depends on it and weigh a bounded improvement against replacement or retirement.",
+    "title": "Knowing when to stop investing in a feature."
+  },
+  {
+    "id": 98,
+    "url": "/leadership.html#role-perspectives",
+    "text": "If Engineering expects a delay, I’d ask which customers rely on the date and what other commitments would move if staff shifted. Product, Engineering and account owners would choose a response and name who contacts customers.",
+    "title": "Managing a delivery date customers already rely on."
+  },
+  {
+    "id": 99,
+    "url": "/resources/strategy/",
+    "text": "Growing demand from smaller companies may bring support costs the product cannot sustain. I’d compare inquiries, downgrades, support effort and lost deals before funding changes to serve that segment.",
+    "title": "Assessing whether the business can serve a new customer segment."
+  },
+  {
+    "id": 100,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "An AI announcement may turn a completed ticket into a claim of universal availability. I’d ask the product owner to verify access, limits and customer actions against the actual release.",
+    "title": "Making release announcements as reliable as the software."
+  },
+  {
+    "id": 101,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "I’d compare frequently changed components with incident history and affected customers, then ask engineers which repair would reduce disruption. A billing component could deserve attention ahead of an older stable tool.",
+    "title": "Making the business case for technical debt."
+  },
+  {
+    "id": 102,
+    "url": "/resources/governance/",
+    "text": "Before promising accessibility across products, I’d use AI to locate shared components and known gaps. Specialists would verify affected tasks and estimate remediation before Sales commits.",
+    "title": "Checking accessibility promises before signing a deal."
+  },
+  {
+    "id": 103,
+    "url": "/resources/incident/",
+    "text": "While Engineering restores service, I’d have the incident lead confirm severity before AI-assisted customer lists or potential credits go to the responsible teams. A severity change would reopen outreach and reporting decisions.",
+    "title": "Coordinating customer recovery while engineers restore service."
+  },
+  {
+    "id": 104,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "I’d ask designers to label prior intentional changes and defects, then check which ones an AI reviewer flags. Ambiguous changes to critical tasks would go back to a designer.",
+    "title": "Distinguishing deliberate design changes from release defects."
+  },
+  {
+    "id": 105,
+    "url": "/how-i-work/",
+    "text": "Before reopening a design debate, I’d ask AI to find earlier alternatives, what shipped and why. I’d check whether the constraint that ruled out an option still applies.",
+    "title": "Recovering the reasoning behind past design decisions."
+  },
+  {
+    "id": 106,
+    "url": "/resources/governance/",
+    "text": "If an AI customer profile infers technical ability from age, I’d ask researchers for the interviews behind that claim. I’d remove unsupported assumptions and identify whose experience is missing.",
+    "title": "Challenging stereotypes in AI-generated customer profiles."
+  },
+  {
+    "id": 107,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "Before letting AI maintain a test suite, I’d ask the team to identify a past defect that must not return. I’d check whether proposed test removals preserve the behavior that caught it.",
+    "title": "Protecting existing tests when AI maintains the test suite."
+  },
+  {
+    "id": 108,
+    "url": "/resources/incident/",
+    "text": "I’d ask AI to compare a new interruption with past incidents and unfinished follow-up work. The service owner would verify the connection and assign time to the fix or record who accepts the risk.",
+    "title": "Finding the incident fixes that never happened."
+  },
+  {
+    "id": 109,
+    "url": "/how-i-work/",
+    "text": "An AI summary may describe a visible improvement while omitting a stored-data change. I’d ask the author to check the summary and the reviewer to inspect the underlying change independently.",
+    "title": "Keeping AI summaries from narrowing engineering review."
+  },
+  {
+    "id": 110,
+    "url": "/resources/dashboard/",
+    "text": "Before accepting a cloud saving, I’d verify which services rely on the capacity and replay a past busy period. I’d compare cost per completed request with service performance afterward.",
+    "title": "Testing cloud savings against peak demand."
+  },
+  {
+    "id": 111,
+    "url": "/how-i-work/",
+    "text": "If a manager alone can assemble the evidence for a routine decision, I’d ask whether AI could bring it to the employee handling the request. I’d preserve approvals that protect people or control risk.",
+    "title": "Redesigning approval paths when information becomes easier to get."
+  },
+  {
+    "id": 112,
+    "url": "/leadership.html#role-perspectives",
+    "text": "I’d ask an executive sponsor which decision they will resolve, what work they will make room for and which post-launch review they will attend. Their commitments should be visible to the team.",
+    "title": "Turning executive sponsorship into visible commitments."
+  },
+  {
+    "id": 113,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "Before funding a pilot, I’d agree with Finance on the question it must answer and what would send the remaining budget elsewhere. A delivery blocker can be resolved separately from the portfolio funding decision.",
+    "title": "Running AI investments as a portfolio."
+  },
+  {
+    "id": 114,
+    "url": "/resources/operating/",
+    "text": "I’d keep shared evaluation standards and safeguards consistent while giving departments ownership of workflow improvements once they have a capable lead and a record of supporting changes.",
+    "title": "Transferring AI ownership to departments as they mature."
+  },
+  {
+    "id": 115,
+    "url": "/resources/governance/",
+    "text": "For an existing AI-assisted selection process, I’d ask what evidence never reaches the reviewer. Authorized specialists should examine whether qualified candidates are consistently screened out before the shortlist.",
+    "title": "Checking who never reaches the human reviewer."
+  },
+  {
+    "id": 116,
+    "url": "/leadership.html#role-perspectives",
+    "text": "I’d start with the capability missing from the team. A trusted employee might guide peers while a temporary specialist helps establish evaluation practice. I’d ask who can run it after the partner leaves.",
+    "title": "Deciding whom to develop, hire or bring in temporarily."
+  },
+  {
+    "id": 117,
+    "url": "/resources/strategy/",
+    "text": "If competitors can all produce a basic report quickly, I’d ask what customers still value about this company’s verified history and expert judgment. I’d test that proposition before projecting revenue.",
+    "title": "Recognizing when AI changes what customers will pay for."
+  },
+  {
+    "id": 118,
+    "url": "/resources/roadmap/",
+    "text": "A shared account-data fix may unlock Sales, Support and Finance projects. I’d name one owner, count its cost once and verify which projects can proceed afterward.",
+    "title": "Funding a shared fix that unlocks several teams."
+  },
+  {
+    "id": 119,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "Before adding a pilot, I’d ask who can test it, investigate failures and support the team after launch. If funding exists but qualified reviewers do not, I’d show leadership which work must move.",
+    "title": "Protecting evaluation quality when the company wants more pilots."
+  },
+  {
+    "id": 120,
+    "url": "/resources/opportunity/",
+    "text": "I’d ask every sponsor for the work, evidence, expected benefit and accountable people. A polished pitch and a short frontline request should face the same questions about value and blockers.",
+    "title": "Giving departments a fair way to compete for AI investment."
+  },
+  {
+    "id": 121,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "I’d ask which projects could still deliver if customer-data cleanup slipped a quarter. Forecasting, renewal alerts and support routing may share one dependency; I’d trace it before committing funds.",
+    "title": "Spotting a risk shared by several AI investments."
+  },
+  {
+    "id": 122,
+    "url": "/resources/governance/",
+    "text": "I’d give a department lead a sanitized decision and ask when the policy applies, who owns it and what would reveal a mistake. If the rule cannot be used consistently, I’d have the guidance reviewed.",
+    "title": "Testing whether managers can apply AI policy."
+  },
+  {
+    "id": 123,
+    "url": "/resources/vendor/",
+    "text": "With Procurement and counsel, I’d compare a plausible business loss with the vendor’s actual commitments. For customer material, I’d ask about permitted data use and rights to the finished work.",
+    "title": "Knowing what risk the company still carries after buying an AI tool."
+  },
+  {
+    "id": 124,
+    "url": "/resources/strategy/",
+    "text": "Faster drafting can create more exception review and guidance maintenance. I’d ask Finance and the department lead to compare that workload with pilot results before projecting staffing needs.",
+    "title": "Planning for the work AI creates."
+  },
+  {
+    "id": 125,
+    "url": "/leadership.html#role-perspectives",
+    "text": "If the most experienced reviewer were away, I’d ask which AI-assisted work the team could still complete and verify. I’d pair a second reviewer with the expert and check team coverage on representative work.",
+    "title": "Finding fragile spots in team capability."
+  },
+  {
+    "id": 126,
+    "url": "/resources/skills/",
+    "text": "If a new version changes how citations appear, I’d give the training lead time to refresh practice. Returning staff and new hires should both be able to verify an answer with the new interface.",
+    "title": "Keeping AI skills current after rollout."
+  },
+  {
+    "id": 127,
+    "url": "/resources/dashboard/",
+    "text": "A steady average can hide bursts of errors. I’d sample requests marked complete with the operations lead, investigate clusters and check later samples after a correction.",
+    "title": "Finding unreliable AI performance behind a steady average."
+  },
+  {
+    "id": 128,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "Once AI speeds document checks, requests may start waiting on scheduling. I’d follow total completion time and on-time delivery before funding more document processing. The next constraint can change the investment choice.",
+    "title": "Reordering AI investments after a successful rollout."
+  },
+  {
+    "id": 129,
+    "url": "/leadership.html#role-perspectives",
+    "text": "I’d ask a returns supervisor which mistake would be costly at speed. If damaged items might return to stock, I’d keep those cases with a person and agree what would pause the pilot.",
+    "title": "Turning frontline objections into pilot safeguards."
+  },
+  {
+    "id": 130,
+    "url": "/resources/roadmap/",
+    "text": "Before modernizing an older system, I’d ask what work it still supports. If another tool already covers it, I’d examine moving the work; if it is essential, I’d compare fixing the limitation with replacement.",
+    "title": "Deciding which older systems deserve modernization."
+  },
+  {
+    "id": 131,
+    "url": "/resources/vendor/",
+    "text": "I’d ask what customers value that a standard product cannot deliver. We might buy a document reader, retain our own judgment rules and connect it to service records, including ongoing support in the decision.",
+    "title": "Choosing what to buy, build or connect."
+  },
+  {
+    "id": 132,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "A department may use AI for routine reports while reviewing every customer draft. I’d ask the team to demonstrate each workflow and its exceptions, then prepare the next capability where the work is ready.",
+    "title": "Judging AI readiness one workflow at a time."
+  },
+  {
+    "id": 133,
+    "url": "/resources/operating/",
+    "text": "I’d work with IT and Security to give teams an approved place to test with representative nonproduction data. I’d make the path to live use clear and check how long a first safe test takes.",
+    "title": "Giving teams a safe place to experiment without waiting for production access."
+  },
+  {
+    "id": 134,
+    "url": "/how-i-work/",
+    "text": "I’d give an approved proposal to someone who did not write it. If they cannot explain the trigger, acceptable result or missing-evidence behavior, I’d improve the brief before engineering commits time.",
+    "title": "Finding gaps between a business request and an engineering assignment."
+  },
+  {
+    "id": 135,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "Before trusting an AI grader, I’d ask experienced reviewers to score the same sample independently. If the grader rewards an unauthorized refund promise, I’d keep it out of release decisions until the disagreement is understood.",
+    "title": "Checking whether an AI grader deserves trust."
+  },
+  {
+    "id": 136,
+    "url": "/resources/governance/",
+    "text": "An invoice assistant may sound sure of the supplier. I’d require a match to the approved vendor record and purchase order before automatic routing. A mismatch goes to Accounts Payable, with payment authority unchanged.",
+    "title": "Deciding what evidence lets an assistant act on its own."
+  },
+  {
+    "id": 137,
+    "url": "/resources/roadmap/",
+    "text": "If renewal summaries miss contract amendments, I’d defer the investment. When the records become available, I’d rerun the missed cases before reopening the funding decision.",
+    "title": "Knowing when to reconsider a shelved AI investment."
+  },
+  {
+    "id": 138,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "A renewal email can have correct dates and still sound celebratory while a serious issue remains open. I’d ask account managers to verify facts and explain which drafts they would hold.",
+    "title": "Protecting the customer relationship when AI drafts outreach."
+  },
+  {
+    "id": 139,
+    "url": "/leadership.html#role-perspectives",
+    "text": "I’d ask an AI lead to own the next vendor review and defend a funding recommendation to Finance. I’d look for their ability to answer challenges and revise the choice when evidence changes.",
+    "title": "Preparing another leader to own AI investment decisions."
+  },
+  {
+    "id": 140,
+    "url": "/resources/roi/",
+    "text": "A license count may stay flat as an assistant starts resolving requests. I’d ask Finance to price extra calls, retries and exception reviews at peak volume before expanding authority.",
+    "title": "Budgeting for an increase in AI authority."
+  },
+  {
+    "id": 141,
+    "url": "/ai-enablement-perspectives.html#enterprise-delivery",
+    "text": "At a software company I’d ask where customers stall in onboarding. At a services firm I’d ask where unplanned rework consumes margin. I’d judge the proposed AI investment against the employer’s actual economics.",
+    "title": "Choosing AI investments to fit how the employer earns money."
+  },
+  {
+    "id": 142,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "An upgrade may handle daily requests well before Finance’s first quarter-end close. I’d replay the last close before switching and ask Finance to verify the first live run with a fallback available.",
+    "title": "Testing work that rarely runs."
+  },
+  {
+    "id": 143,
+    "url": "/resources/incident/",
+    "text": "If an assistant suggests a late feed caused a reporting error, I’d keep that explanation provisional until an engineer verifies it. An unverified guess should not become the next team’s incident record.",
+    "title": "Keeping an AI guess out of the incident record."
+  },
+  {
+    "id": 144,
+    "url": "/resources/strategy/",
+    "text": "Before commissioning another onboarding study, I’d ask AI to locate earlier interviews and the customers they covered. If enterprise administrators were missing, I’d have the research lead confirm the gap before funding new work.",
+    "title": "Deciding which customer research is worth funding."
+  },
+  {
+    "id": 145,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "If the policy owner rejects a shorter refund window, I’d check a request that qualifies under the original rule. I’d also trace which version handled requests while the proposal was under review.",
+    "title": "Proving a rejected AI proposal stayed out of customer decisions."
+  },
+  {
+    "id": 146,
+    "url": "/resources/roadmap/",
+    "text": "Before retiring an expense-claim process, I’d ask Finance to account for every open claim. Employees should have one active request and one contact, with the decision history preserved.",
+    "title": "Retiring a workflow without losing anyone’s request."
+  },
+  {
+    "id": 147,
+    "url": "/leadership.html#role-perspectives",
+    "text": "If AI coaching scores favor one sales team, I’d ask which calls the system could review. Sensitive conversations may have fewer approved recordings. I’d hold the comparison until the samples represent the work.",
+    "title": "Checking whose work is missing before comparing employees."
+  },
+  {
+    "id": 148,
+    "url": "/resources/governance/",
+    "text": "If a customer removes a savings estimate from an approved case study, I’d have a slide draft use that approved version. I’d verify the estimate stayed out and confirm permission for the new use.",
+    "title": "Keeping customer edits intact when AI repurposes content."
+  },
+  {
+    "id": 149,
+    "url": "/resources/dashboard/",
+    "text": "If two advertising platforms claim the same order, I’d reconcile their reports with the sales record before shifting spending. The purchase counts once even when both campaigns influenced it.",
+    "title": "Catching double-counted revenue before AI moves a budget."
+  },
+  {
+    "id": 150,
+    "url": "/leadership.html#role-perspectives",
+    "text": "If AI speeds interview booking, I’d check who keeps getting scheduled. If the same engineers lose project time, I’d work with Recruiting to widen the qualified panel and verify candidates still get useful times.",
+    "title": "Finding the hidden cost of faster interviews."
+  },
+  {
+    "id": 151,
+    "url": "/resources/operating/",
+    "text": "If a candidate says they can talk after their project ends, I’d preserve that timing. A recruiter should confirm the follow-up before an assistant closes the conversation or schedules another message.",
+    "title": "Keeping a candidate’s options open."
+  },
+  {
+    "id": 152,
+    "url": "/how-i-work/",
+    "text": "An AI job draft might borrow a certification from another role. I’d ask the hiring manager which work requires it and label it optional if the role does not require it.",
+    "title": "Catching requirements an AI job draft added by accident."
+  },
+  {
+    "id": 153,
+    "url": "/first-90-days.html#lens-quality",
+    "text": "For an assistant that tags high-confidence decisions, I’d ask a reviewer to independently assess a sample of automatically handled cases. Repeated errors would move that category back to human review during investigation.",
+    "title": "Checking the decisions that never reach a reviewer."
+  },
+  {
+    "id": 154,
+    "url": "/leadership.html#role-perspectives",
+    "text": "If a team changes managers while a survey is open, I’d pause the AI summary’s delivery. HR should confirm the audience and whether comments could identify someone before it is shared.",
+    "title": "Protecting confidential feedback when teams change."
+  },
+  {
+    "id": 155,
+    "url": "/resources/strategy/",
+    "text": "If AI says a team is paid below market, I’d ask HR to compare responsibilities and seniority across survey roles. Two jobs called “lead” may differ substantially. The compensation owner should explain conflicting sources.",
+    "title": "Challenging a misleading pay comparison."
+  },
+  {
+    "id": 156,
+    "url": "/resources/dashboard/",
+    "text": "If AI spending stayed flat, I’d ask Finance to separate license savings from repeated attempts. I’d check request volume and complexity with Engineering before attributing rising retries to failures.",
+    "title": "Finding the problem a flat budget hides."
+  },
+  {
+    "id": 157,
+    "url": "/resources/operating/",
+    "text": "Finance may need an old memo to explain last year’s decision. I’d verify that today’s assistant uses current policy while an authorized reviewer can find the version in force then.",
+    "title": "Keeping old guidance available for audits without applying it today."
+  },
+  {
+    "id": 158,
+    "url": "/resources/board/",
+    "text": "For a slower-growth scenario, I’d ask whether the forecast assumes fewer new customers or more cancellations. Finance would verify the calculations and business owners would confirm the assumptions before acting.",
+    "title": "Exposing the assumptions AI makes in a planning meeting."
+  },
+  {
+    "id": 159,
+    "url": "/resources/board/",
+    "text": "If a profitable pilot pays back more slowly than expected, I’d ask Finance which assumption changed. I’d revise the next funding request and compare continuing the pilot with other uses of the budget.",
+    "title": "Revising the next funding request when a profitable pilot misses its target."
+  },
+  {
+    "id": 160,
+    "url": "/resources/readiness/",
+    "text": "Before funding AI for invoice exceptions, I’d inspect disputed invoices separately. If purchase order numbers are usually missing there, I’d help staff find that evidence before automating resolution.",
+    "title": "Checking whether AI has the facts it needs on the hardest cases."
+  },
+  {
+    "id": 161,
+    "url": "/leadership.html#role-perspectives",
+    "text": "If error reports suddenly fell, I’d ask a teammate about the last draft they corrected without reporting. I’d make reporting easy during work, return the fix to the reporter and compare corrections with reports.",
+    "title": "Finding AI problems employees have stopped reporting."
+  }
+]

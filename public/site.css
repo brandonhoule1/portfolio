@@ -946,3 +946,19 @@ body .home-header nav.home-nav a{font-size:.83rem;white-space:nowrap}
 .workbook .ai-illustration{max-width:680px;margin:3rem auto;text-align:center;break-inside:avoid}
 .workbook .ai-illustration img{display:block;width:100%;height:auto;margin-bottom:.8rem}
 @media print{.ai-illustration{display:none}}
+
+.workbook .phase-overview{margin:2rem 0 3rem}.workbook .phase-note{border-left:3px solid #568c82;padding:1rem 1.3rem;margin:2rem 0}.workbook .phase-note p{margin:.4rem 0}
+
+/* Additional decision examples */
+.decision-more { margin-block: 1.25rem; border-block: 1px solid currentColor; padding-block: .75rem; }
+.decision-more summary { cursor: pointer; font-weight: 700; }
+.decision-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.decision-entry { margin-block: 1rem; }
+.decision-label { margin-bottom: .25rem; }
+.decision-entry .decision-example { margin-top: .25rem; }
+
+/* Business challenge navigation */
+.decision-challenges { max-width: 66rem; margin: 2.5rem auto; padding: 0 1.25rem; box-sizing: border-box; }
+.decision-challenges h2 { font-size: clamp(1.65rem, 2.6vw, 2.5rem); line-height: 1.15; }
+.decision-challenges > p, .decision-challenges .decision-entry { max-width: 70ch; }
+.decision-challenges .decision-more { border-color: #a9bac8; }

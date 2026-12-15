@@ -141,6 +141,8 @@ fs.writeFileSync(path.join(out, '_redirects'), [
 
 import { buildWork } from '../src/work.mjs';
 buildWork(out);
+import { applyLunaPlacements } from '../src/luna-placement.mjs';
+applyLunaPlacements(out, process.cwd());
 
 // Version stylesheet URLs so browsers with cached assets receive the matching release.
 const stylesheetVersions = new Map(['site.css', 'folio.css'].map(name => {

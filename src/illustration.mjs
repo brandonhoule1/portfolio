@@ -5,6 +5,7 @@ const graphics={
  roadmap:'pilot',strategy:'capability',brief:'investment',opportunity:'inaction',operating:'ownership'
 };
 export function illustration(route){
+ if(route==='/resources/brief/')return '';
  const key=route==='/how-i-work/'?'confidence':graphics[route.split('/')[2]];
  if(!key)return '';
  const url='/images/'+key+'.svg';
