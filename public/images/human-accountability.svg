@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Human accountability through an AI-enabled workflow</title>
+  <desc id="desc">A loop from understanding a work problem, to selecting an AI capability, to human review and decision, then learning and governance.</desc>
+  <rect width="1120" height="420" rx="24" fill="#0b1d33"/>
+  <text x="54" y="60" fill="#8fe8ff" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">DESIGN THE WORK, NOT JUST THE TOOL</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="48" y="128" width="214" height="174" rx="18" fill="#132b46" stroke="#aacfff" stroke-width="2"/><text x="155" y="178" fill="#8fe8ff" font-size="14" font-weight="700" letter-spacing="2">01</text><text x="155" y="216" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="700">Work &amp;</text><text x="155" y="246" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="700">friction</text><text x="155" y="278" fill="#c9d6e2" font-size="14">What needs attention?</text>
+    <path d="M273 214h44m-12-12 12 12-12 12" fill="none" stroke="#39d3f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="328" y="128" width="214" height="174" rx="18" fill="#132b46" stroke="#38c7ef" stroke-width="2"/><text x="435" y="178" fill="#8fe8ff" font-size="14" font-weight="700" letter-spacing="2">02</text><text x="435" y="216" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="700">Useful</text><text x="435" y="246" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="700">capability</text><text x="435" y="278" fill="#c9d6e2" font-size="14">What fits the task?</text>
+    <path d="M553 214h44m-12-12 12 12-12 12" fill="none" stroke="#39d3f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="608" y="128" width="214" height="174" rx="18" fill="#252a33" stroke="#f0c574" stroke-width="2"/><text x="715" y="178" fill="#ffd78e" font-size="14" font-weight="700" letter-spacing="2">03</text><text x="715" y="216" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="700">Human</text><text x="715" y="246" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="700">authority</text><text x="715" y="278" fill="#e2d8c9" font-size="14">Who reviews or decides?</text>
+    <path d="M833 214h44m-12-12 12 12-12 12" fill="none" stroke="#f0c574" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="888" y="128" width="184" height="174" rx="18" fill="#132b46" stroke="#aacfff" stroke-width="2"/><text x="980" y="178" fill="#8fe8ff" font-size="14" font-weight="700" letter-spacing="2">04</text><text x="980" y="216" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="700">Learn &amp;</text><text x="980" y="246" fill="#fff" font-family="Georgia,serif" font-size="23" font-weight="700">govern</text><text x="980" y="278" fill="#c9d6e2" font-size="14">What changes next?</text>
+  </g>
+  <path d="M980 323v34H155v-34" fill="none" stroke="#355271" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 347v10m-10-10 10 10 10-10" fill="none" stroke="#355271" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

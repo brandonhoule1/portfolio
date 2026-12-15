@@ -70,7 +70,7 @@ test('recruiter follows a linear single-page path from role fit to contact', asy
   await expect(page.locator('#resume').getByRole('link', { name: 'View the online resume' })).toHaveAttribute('href', '/resume.html');
   await expect(page.locator('#evidence').getByRole('link', { name: /Read all three case studies/ })).toHaveAttribute('href', '/case-studies.html');
   await expect(page.locator('#approach').getByRole('link', { name: 'How I think about AI' })).toHaveAttribute('href', '/how-i-think-about-ai.html');
-  await expect(page.locator('#contact').getByRole('link', { name: /Open contact form/ }).last()).toHaveAttribute('href', '/contact/');
+  await expect(page.locator('#contact').getByRole('link', { name: 'Discuss a role' })).toHaveAttribute('href', '/contact/#contact-form');
   for (const [index, nextId] of ['resume', 'evidence', 'approach', 'contact'].entries()) {
     await expect(page.locator('.recruiter-step').nth(index).locator('.recruiter-next')).toHaveAttribute('href', `#${nextId}`);
   }

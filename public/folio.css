@@ -182,3 +182,103 @@ body .folio-banner .art-5{max-height:21vw}
   .home-page .hero-portrait { z-index:2; width:min(100%,310px); height:auto; aspect-ratio:1.12; overflow:hidden; }
   body .site-footer { padding-bottom:calc(90px + env(safe-area-inset-bottom)); }
 }
+
+/* PORT-041: method and executive resources */
+.w-entry,.workbook nav,.w-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px}
+.w-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:20px 4%;padding:22px 28px;border:1px solid #dae2ea;border-radius:14px;background:#f6f9fc;color:#0b2038}
+.w-entry h2{grid-column:1/-1;margin:0;font:700 1.5rem Georgia,serif}.w-entry>div{min-width:0}.w-entry p{margin:.35em 0}
+.w-entry a,.w-head a{color:#70e3ff}
+body.work-page main.workbook{max-width:1200px;margin:auto;padding:28px 5% 110px;line-height:1.55;color:#11283e}
+.workbook nav{margin-bottom:22px}
+.workbook a,.w-entry a{font-weight:700;text-underline-offset:4px}
+.workbook nav a[aria-current]{border-bottom:3px solid #009cc2;text-decoration:none}
+.w-head{display:grid;grid-template-columns:1.5fr 1fr;gap:5%;align-items:center;padding:5%;border-radius:16px;background:radial-gradient(ellipse at top right,#16496a,transparent 65%),#091b32;color:white}
+.workbook .w-head h1{font:bold clamp(2rem,4vw,4rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:16px 0;color:white}
+.workbook .w-head p{color:#e5eff8;font-size:1.1rem;margin:12px 0}
+.w-head aside{border-left:1px solid #6497ac;padding-left:10%}
+.w-head blockquote{margin:14px 0;color:#fff;font:italic 1.55rem/1.23 Georgia,serif}
+.workbook small{display:block;color:#00658b;text-transform:uppercase;font:bold .76rem/1.5 Arial;letter-spacing:.11em}
+.w-head small{color:#77e8ff}
+.workbook h2{font:bold clamp(1.6rem,3vw,2.2rem)/1.2 Georgia,serif;margin:38px 0 14px}
+.w-stages,.w-list,.w-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.workbook .w-stages section,.w-list a,.w-fields label{margin:0;background:white;border:1px solid #d8e3ec;border-radius:12px;padding:22px;box-shadow:0 4px 14px #10213809}
+.w-list a{display:grid;align-content:start;gap:9px;text-decoration:none;font-weight:400;color:#253e54}
+.w-list a:hover,.w-list a:focus-visible{border-color:#007bb8;background:#f0faff}
+.workbook h3,.w-list strong{font:bold 1.4rem/1.18 Georgia,serif;color:#081f39;margin:10px 0 0}
+.w-fields label{display:flex;flex-direction:column;gap:12px;font-weight:bold}
+.w-fields :is(input,textarea,select){width:100%;font:400 1rem/1.45 Arial;padding:10px;border:1px solid #7792a6;border-radius:6px;background:#f7fbff;color:#11283e;margin-top:auto}
+.w-fields textarea{resize:vertical}
+.workbook output:not(:empty){display:block;background:#dcf5ff;white-space:pre-line;border-left:4px solid #0086ae;padding:20px}
+.w-buttons{margin:24px 0;gap:10px}
+.w-buttons button{border:1px solid #134369;background:white;color:#103755;padding:12px 16px;border-radius:8px;font:bold 1rem Arial;cursor:pointer}
+.w-buttons button:first-child{background:#005fab;color:white}
+@media(max-width:760px){
+.w-head,.w-list,.w-stages,.w-fields{grid-template-columns:1fr;gap:14px}
+.w-head aside{border-left:0;border-top:1px solid #6497ac;padding:16px 0 0}
+.w-entry{grid-template-columns:1fr;padding:20px}
+.w-buttons button{width:100%}
+}
+@media print{
+.work-page :is(.home-header,.site-footer,nav,.w-buttons,input,select,textarea,#chatbase-bubble-button),.workbook>p,.workbook>a{display:none!important}
+body.work-page main.workbook,.workbook .w-head{display:block;padding:0}
+.workbook .w-head *{color:black!important}
+.w-head aside{display:none}
+.w-fields{display:block}
+.w-fields label{break-inside:avoid;padding:8px;margin-bottom:8px}
+.w-print{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}
+form[data-tool="board"] .w-fields label{break-before:page;font-size:22pt}
+}
+.home-article-visual{container-type:inline-size}
+.work-stack{display:none}
+@container (max-width: 540px){
+  .home-article-visual img{display:none}
+  .work-stack{display:grid;gap:16px;padding:20px 14px;background:#0b1d33;color:white;text-align:center}
+  .work-stack strong{color:#7ee5ff;font:700 12px Arial;text-transform:uppercase;letter-spacing:.12em}
+  .work-stack div{position:relative;border:1px solid #64dfff;background:#132b46;border-radius:12px;padding:15px 8px;font:bold 19px/1.2 Georgia,serif;text-wrap:balance}
+  .work-stack div:nth-of-type(n+3){border-color:#ffd17e}
+  .work-stack div:nth-of-type(even){margin-top:16px}
+  .work-stack div:nth-of-type(even)::before{content:'↓';position:absolute;top:-33px;left:0;width:100%;font:24px/31px Arial;color:#64dfff}
+  .work-stack div:last-child::before{color:#ffd17e}
+  .work-stack small{display:block;font:14px/1.4 Arial;color:#dceaf8;margin-top:6px}
+}
+
+.w-sample{max-width:820px;margin:24px auto}
+.workbook .w-sample section{margin:0;padding:22px 0;border-bottom:1px solid #cbd5df}
+.workbook .w-sample h2{margin:0 0 8px;font-size:1.5rem}
+.workbook .w-sample p{margin:0 0 8px;font-size:1.08rem}
+@media screen and (min-width:761px) and (max-width:1250px){
+  body .home-header .home-brand :is(.brand-role,.brand-divider){display:none}
+  body .home-header nav.home-nav{gap:clamp(9px,1.4vw,18px)}
+  body .home-header nav.home-nav a{font-size:clamp(12px,1.32vw,16px)}
+}
+@media screen and (max-width:760px){
+  body:has(> .home-header) .home-header nav.home-nav{grid-template-columns:repeat(12,minmax(0,1fr))}
+  body .home-header nav.home-nav a{grid-column:span 4}
+  body .home-header nav.home-nav a:nth-child(n+4){grid-column:span 3;font-size:clamp(11px,3.3vw,14px);padding-inline:0}
+}
+@media screen and (min-width:1251px){
+  body.home-page .home-header nav.home-nav{gap:min(1.6vw,28px)}
+}
+@media screen and (min-width:761px) and (max-width:820px){
+  .home-page .mockup-hero h1{white-space:normal;overflow-wrap:anywhere}
+  .home-page .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-page .work-tile strong{white-space:normal}
+}
+/* Hiring paths and forwardable brief */
+.w-entry a,.hiring-needs a,.recruiter-mandates a{color:#05609b;font-weight:700}
+.hiring-needs{padding:24px;scroll-margin-top:24px;background:#f5f8fb}.hiring-needs article{padding:18px 0;border-bottom:1px solid #cbd5df;scroll-margin-top:28px}.hiring-needs h2{font:700 1.8rem Georgia,serif}.hiring-needs article h3{font:700 1.3rem Georgia,serif}.hiring-needs article p{margin:.55em 0}.recruiter-mandates{margin-top:16px}.recruiter-mandates li{margin:.55em 0}
+.hiring-brief-print{max-width:850px;margin:18px auto}.hiring-brief-print article{padding:7px 0;border-bottom:1px solid #b9c7d2}.hiring-brief-print h3{font:700 1.15rem Georgia,serif}.hiring-brief-print p{margin:.25em 0}.hiring-brief-print article a{color:#05609b}.workbook #print-brief{font:700 1rem Arial;padding:12px 18px;background:#005fab;color:#fff;border:0;border-radius:8px;cursor:pointer}
+#role-context-help{font-size:.9rem;margin:.5em 0}
+@media(max-width:700px){.hiring-needs{padding:18px 12px}}
+@media print{
+  .workbook .hiring-brief-print{display:block;max-width:none;margin:0;color:#111;background:#fff}
+  .workbook .hiring-brief-print *{color:#111!important}
+  .workbook .hiring-brief-print h2{font-size:13pt;margin:7px 0 3px}
+  .workbook .hiring-brief-print h3{font-size:10.5pt;margin:2px 0}
+  .workbook .hiring-brief-print p,.workbook .hiring-brief-print a{font-size:10pt;line-height:1.2}
+  .workbook .hiring-brief-print article{break-inside:avoid;padding:3px 0}
+  .workbook:has(#print-brief) .w-head{display:block;padding:0;background:#fff;color:#111}
+  .workbook:has(#print-brief) .w-head h1{font-size:21pt;margin:2px 0;color:#111}
+  .workbook:has(#print-brief) .w-head>div>p,.workbook:has(#print-brief) .w-head small{font-size:10pt;margin:2px 0;color:#111}
+  .workbook:has(#print-brief) .w-head aside{display:none}
+}

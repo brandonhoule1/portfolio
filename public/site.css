@@ -942,3 +942,7 @@ body .home-header .home-brand .brand-name{font-size:1.45rem}
 body .home-header nav.home-nav{gap:14px;flex-wrap:nowrap}
 body .home-header nav.home-nav a{font-size:.83rem;white-space:nowrap}
 }
+
+.workbook .ai-illustration{max-width:680px;margin:3rem auto;text-align:center;break-inside:avoid}
+.workbook .ai-illustration img{display:block;width:100%;height:auto;margin-bottom:.8rem}
+@media print{.ai-illustration{display:none}}

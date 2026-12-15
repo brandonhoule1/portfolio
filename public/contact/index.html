@@ -4,11 +4,12 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Contact | Brandon Houle"><meta property="og:description" content="Send Brandon Houle a message."><meta property="og:url" content="https://brandonhoule.com/contact/">
 <title>Contact | Brandon Houle</title><link rel="stylesheet" href="/site.css"></head><body><!--SITE_HEADER--><main class="page-main contact-page"><section class="folio-banner"><div><small>CONTACT</small><h1>Send a <em>message.</em></h1><p>Get in touch about AI enablement, engineering leadership, or potential collaboration.</p><div class="folio-actions"></div></div><div aria-hidden="true" class="folio-art art-5"></div></section>
 <div class="folio-contact"><div><h2>Contact</h2><p>I’d be glad to hear from you. Your reply address is used only to respond to your message.</p><a href="https://www.linkedin.com/in/brandon-houle">LinkedIn ↗</a></div><form class="contact-form" id="contact-form" action="/api/contact" method="post" enctype="multipart/form-data">
+<p id="role-context-help">About a role (optional): share the role title, a team challenge, or a link to the public posting in your message. Please do not include confidential details.</p>
 <div class="contact-honeypot" aria-hidden="true"><label for="company">Leave this field empty</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
 <label class="visually-hidden" for="name">Your name</label><input placeholder="Your name" id="name" name="name" autocomplete="name" maxlength="100" required>
 <label class="visually-hidden" for="email">Your email</label><input placeholder="Your email" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-<label class="visually-hidden" for="subject">Subject</label><input placeholder="Subject" id="subject" name="subject" maxlength="120" required>
-<label class="visually-hidden" for="message">Message</label><textarea placeholder="Message" id="message" name="message" maxlength="5000" required></textarea>
+<label for="subject">Subject</label><input placeholder="Subject" id="subject" name="subject" maxlength="120" required>
+<label class="visually-hidden" for="message">Message</label><textarea placeholder="Message" id="message" name="message" maxlength="5000" aria-describedby="role-context-help" required></textarea>
 <!--TURNSTILE_WIDGET-->
 <button class="button" type="submit">Send message</button><p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
 </form></div></main><!--SITE_FOOTER-->

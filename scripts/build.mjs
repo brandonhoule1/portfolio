@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { loadCatalog } from '../src/catalog.mjs';
 import { manualCases, renderManualCasesCsv, renderManualCasesMarkdown } from '../src/manual-cases.mjs';
 import { applySiteShell } from '../src/site-shell.mjs';
+import { hiringEvidence, validateHiringEvidence, renderHiringNeed } from '../src/hiring-evidence.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
 fs.rmSync(out, { recursive: true, force: true });
@@ -25,6 +26,9 @@ function buildStaticAssets() {
 }
 
 function buildContentPages() {
+const caseSource = fs.readFileSync(path.join(root, 'public', 'case-studies.htmlfrag'), 'utf8');
+const planSource = fs.readFileSync(path.join(root, 'public', 'first-90-days.html'), 'utf8');
+validateHiringEvidence(hiringEvidence, { caseHtml: caseSource, planHtml: planSource });
 for (const [name, active, marker, fragment] of [
   ['ai-enablement.html', 'ai-enablement', null, null],
   ['ai-enablement-perspectives.html', 'ai-enablement', null, null],
@@ -36,6 +40,10 @@ for (const [name, active, marker, fragment] of [
 ]) {
   let page = fs.readFileSync(path.join(root, 'public', name), 'utf8');
   if (marker) page = page.replace(marker, fs.readFileSync(path.join(root, 'public', fragment), 'utf8'));
+  if (name === 'ai-enablement-perspectives.html') {
+    if (!page.includes('<!--HIRING_NEEDS-->')) throw new Error('Hiring needs insertion point is missing.');
+    page = page.replace('<!--HIRING_NEEDS-->', hiringEvidence.map(renderHiringNeed).join(''));
+  }
   fs.writeFileSync(path.join(out, name), applySiteShell(page, active));
 }
 
@@ -130,3 +138,5 @@ fs.writeFileSync(path.join(out, '_redirects'), [
 ].join('\n') + '\n');
 
 
+import { buildWork } from '../src/work.mjs';
+buildWork(out);
