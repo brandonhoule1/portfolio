@@ -1,4 +1,5 @@
 import test from 'node:test';
+import * as crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -107,5 +108,16 @@ test('personal contributions appear in both hiring views', () => {
     record.contribution='Changed personal action.';
     assert.ok(renderHiringNeed(record).includes(record.contribution));
     assert.ok(renderHiringEvidenceSummary(record).includes(record.contribution));
+  }
+});
+
+test('built hiring pages reference content-versioned stylesheets', () => {
+  const { createHash } = crypto;
+  for (const name of ['site.css', 'folio.css']) {
+    const digest = createHash('sha256').update(fs.readFileSync(path.join('dist', name))).digest('hex').slice(0, 12);
+    for (const page of ['index.html', 'recruiter/index.html', 'case-studies.html', 'resources/ledger/index.html']) {
+      const html = fs.readFileSync(path.join('dist', page), 'utf8');
+      assert.ok(html.includes('href="/' + name + '?v=' + digest + '"'), page + ' needs current ' + name);
+    }
   }
 });

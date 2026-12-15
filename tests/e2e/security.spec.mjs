@@ -21,7 +21,9 @@ test('static pages load with the security policy and same-origin behavior remain
   }
 
   // @step Then each static response includes the content security policy and baseline browser security headers
-  await expect(page.locator('link[rel="stylesheet"][href="/site.css"]')).toHaveCount(1);
+  const siteStylesheet = page.locator('link[rel="stylesheet"][href^="/site.css?v="]');
+  await expect(siteStylesheet).toHaveCount(1);
+  await expect(siteStylesheet).toHaveAttribute('href', /^\/site\.css\?v=[a-f0-9]{12}$/);
   // @step And contact and resume behavior loads from same-origin JavaScript without inline scripts
   await page.route('**/api/contact', route => route.fulfill({
     status: 503,

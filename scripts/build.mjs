@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readPublishedHistory } from '../src/history.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -140,3 +141,23 @@ fs.writeFileSync(path.join(out, '_redirects'), [
 
 import { buildWork } from '../src/work.mjs';
 buildWork(out);
+
+// Version stylesheet URLs so browsers with cached assets receive the matching release.
+const stylesheetVersions = new Map(['site.css', 'folio.css'].map(name => {
+  const digest = createHash('sha256').update(fs.readFileSync(path.join(out, name))).digest('hex').slice(0, 12);
+  return [name, digest];
+}));
+function versionStylesheets(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const target = path.join(directory, entry.name);
+    if (entry.isDirectory()) versionStylesheets(target);
+    else if (entry.name.endsWith('.html')) {
+      let html = fs.readFileSync(target, 'utf8');
+      for (const [name, digest] of stylesheetVersions) {
+        html = html.replaceAll('href="/' + name + '"', 'href="/' + name + '?v=' + digest + '"');
+      }
+      fs.writeFileSync(target, html);
+    }
+  }
+}
+versionStylesheets(out);
