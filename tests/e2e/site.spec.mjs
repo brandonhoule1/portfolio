@@ -1,37 +1,27 @@
 import { test, expect } from '@playwright/test';
 // FSPEC scenario: Visitors inspect status, description, and acceptance criteria.
 // FSPEC scenario: Visitors can inspect the requirements and check results.
-test('requirements page exposes public status, criteria, and GitHub issue', async ({ page }) => {
-  // @step Given the public catalog contains a reviewed requirement PORT-002
-  // @step When a hiring leader opens the requirements page
-  await page.goto('/how-this-should-be-made.html');
-  await expect(page.getByRole('heading', { name: 'How this should be made', exact: true })).toBeVisible();
-  await expect(page.locator('#PORT-002 .id')).toHaveText('PORT-002');
-  await expect(page.locator('#PORT-002 .status')).toBeVisible();
-  await expect(page.getByText('Only explicitly public requirements appear here. Internal setup records and raw CI logs remain out of the public catalog.')).toBeVisible();
-  // @step Then the page shows PORT-002 status, description, acceptance criteria, and related requirements
-  await expect(page.getByRole('link', { name: 'GitHub issue #2', exact: true })).toHaveAttribute('href', 'https://github.com/brandonhoule1/portfolio/issues/2');
-  // @step Given the repository contains public PORT requirements and internal foundation work
-  // @step When a visitor opens the requirements page
-  // FSPEC scenario: Internal work is excluded from the public catalog.
-  // @step Then the page lists marked PORT requirements and omits internal foundation work
-  await expect(page.getByText('FOUND-001', { exact: true })).toHaveCount(0);
+test('public catalog export preserves status, criteria and issue references', async ({ page }) => {
+  const catalog = await (await page.request.get('/requirements.json')).json();
+  expect(catalog).toHaveLength(20);
+  const item = catalog.find(entry => entry.id === 'PORT-002');
+  expect(item.githubIssue).toBe(2);
+  expect(item.status).toBeTruthy();
+  expect(item.description).toBeTruthy();
+  expect(item.acceptanceCriteria.length).toBeGreaterThan(0);
+  expect(item.relatesTo).toContain('PORT-006');
+  expect(JSON.stringify(catalog)).not.toContain('FOUND-001');
 });
 // FSPEC scenario: Visitors inspect latest sanitized quality and test results.
-test('How this should be made shows the quality evidence and reporting limits', async ({ page }) => {
-  // @step Given the latest quality runner has completed
-  // @step When a visitor opens the quality evidence page
-  await page.goto('/how-this-should-be-made.html#quality-evidence');
-  // @step Then the page shows check outcomes and summaries without exposing raw logs or traces
-  await expect(page.getByRole('heading', { name: 'What has been checked' })).toBeVisible();
-  await expect(page.getByRole('rowheader', { name: 'Single-pass performance' })).toBeVisible();
-  await expect(page.getByText(/not load tests or statistical benchmarks/)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Security suggestions' })).toBeVisible();
-  await expect(page.getByText(/Keep direct and transitive dependencies current/)).toBeVisible();
-  await expect(page.locator('#quality-evidence table tbody tr')).toHaveCount(5);
-  const statuses = await page.locator('#quality-evidence table tbody tr td:nth-child(2)').allTextContents();
-  expect(statuses).toHaveLength(5);
-  expect(statuses.every(status => ['passed', 'pending', 'failed'].includes(status.trim()))).toBe(true);
+test('evidence export includes sanitized check summaries', async ({ page }) => {
+  const report = await (await page.request.get('/evidence.json')).json();
+  expect(report.checks['Single-pass performance']).toBeDefined();
+  expect(Object.keys(report.checks)).toHaveLength(5);
+  for (const check of Object.values(report.checks)) {
+    expect(['passed','pending','failed']).toContain(check.status);
+    expect(check.summary).toBeTruthy();
+  }
+  expect(report.securitySuggestions.join(' ')).toContain('Keep direct and transitive dependencies current');
 });
 
 test('homepage foregrounds leadership, first 90 days, and case studies', async ({ page }) => {
@@ -42,19 +32,19 @@ test('homepage foregrounds leadership, first 90 days, and case studies', async (
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/AI for routine work/);
   // @step Then the homepage shows the concise people-first message, resume CTA, and links to detail pages
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/People for what makes us human/);
-  await expect(page.locator('#home')).toContainText('judgment, feeling, thinking, creativity, and decisions');
-  await expect(page.locator('#home').getByRole('link', { name: 'Download resume' })).toHaveAttribute('href', '/downloads/Brandon-Houle-Resume.pdf');
-  await expect(page.getByRole('link', { name: 'View the online resume' })).toHaveAttribute('href', '/resume.html');
-  await expect(page.locator('header').getByRole('link', { name: 'First 90 days' })).toHaveAttribute('href', '/first-90-days.html');
+  await expect(page.locator('#home')).toContainText('Judgment, relationships');
+  await expect(page.locator('#home').getByRole('link', { name: 'Download résumé' })).toHaveAttribute('href', '/downloads/Brandon-Houle-Resume.pdf');
+  await expect(page.getByRole('link', { name: 'Online resume' })).toHaveAttribute('href', '/resume.html');
+  await expect(page.locator('footer').getByRole('link', { name: 'First 90 days' })).toHaveAttribute('href', '/first-90-days.html');
   await expect(page.locator('header').getByRole('link', { name: 'Case studies' })).toHaveAttribute('href', '/case-studies.html');
   await expect(page.getByText('Understand the system')).toHaveCount(0);
-  await expect(page.getByText('AI-Powered Acquisition Command Center')).toHaveCount(0);
+  await expect(page.getByText('AI-Powered Acquisition Command Center')).toHaveCount(1);
 });
 
 test('homepage guides recruiters and hiring managers to relevant evidence', async ({ page }) => {
   await page.goto('/');
-  const recruiterGuide = page.getByRole('link', { name: /Are you a recruiter\?/ });
-  const hiringGuide = page.getByRole('link', { name: /Are you a hiring manager\?/ });
+  const recruiterGuide = page.getByRole('link', { name: /Recruiter guide/ });
+  const hiringGuide = page.getByRole('link', { name: /Hiring manager guide/ });
   await expect(recruiterGuide).toBeVisible();
   await expect(hiringGuide).toBeVisible();
   await expect(recruiterGuide).toHaveAttribute('href', '/recruiter/');
@@ -72,7 +62,7 @@ test('recruiter follows a linear single-page path from role fit to contact', asy
   // @step And each section before contact has a clear next link within the guide
   // @step And they can download the resume and open the contact form from the guide
   await page.goto('/');
-  await page.getByRole('link', { name: /Are you a recruiter\?/ }).click();
+  await page.getByRole('link', { name: /Recruiter guide/ }).click();
   await expect(page).toHaveURL(/\/recruiter\/$/);
   const stepIds = await page.locator('.recruiter-step').evaluateAll(steps => steps.map(step => step.id));
   expect(stepIds).toEqual(['role-fit', 'resume', 'evidence', 'approach', 'contact']);
@@ -100,39 +90,21 @@ test('AI leadership perspective shows the conceptual model and three role priori
   await expect(roles.nth(2)).toContainText('operating cost');
 });
 
-test('How this should be made offers a complete downloadable manual test pack', async ({ page }) => {
-  // Feature: spec/features/restructure-portfolio-pages-and-correct-the-public-resume.feature
-  // @step Given requirements, test evidence, manual cases, and commit history are published
-  // @step When a visitor opens How this should be made
-  // @step Then all portfolio development material is together there and absent from the homepage
-  // @step Given the portfolio has requirements and sanitized check results
-  // @step When a visitor opens How this should be made
-  // @step Then the requirements grid, quality evidence, and manual test cases appear in one destination
-  await page.goto('/how-this-should-be-made.html');
-  await expect(page.getByRole('heading', { name: 'How this should be made', exact: true })).toBeVisible();
-  await expect(page.locator('#PORT-015')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Download manual test cases · Markdown/ })).toHaveAttribute('href', '/manual-test-cases.md');
-  await expect(page.getByRole('link', { name: /Download CSV/ })).toHaveAttribute('href', '/manual-test-cases.csv');
-  await expect(page.getByRole('heading', { name: 'Development record.' })).toBeVisible();
-  // @step Given manual cases cover positive, negative, data, integration, edge, usability, performance, and security paths
-  // @step When a visitor selects either test case download
-  // @step Then the file contains case identifiers, status, preconditions, steps, and expected results
-  for (const category of ['Positive','Negative','Data','Integration','Edge','Usability','Performance','Security']) {
-    await expect(page.locator('body')).toContainText(category);
+test('manual case exports retain complete coverage', async ({ page }) => {
+  for (const ext of ['csv','md']) {
+    const file = await (await page.request.get('/manual-test-cases.' + ext)).text();
+    for (const category of ['Positive','Negative','Data','Integration','Edge','Usability','Performance','Security','Not run']) expect(file).toContain(category);
+    expect(new Set(file.match(/MAN-\d+/g)).size).toBe(16);
   }
-  await expect(page.locator('body')).toContainText('Not run');
-  await expect(page.locator('table').last().locator('tbody tr')).toHaveCount(16);
 });
 
-test('leadership page preserves the connected LinkedIn portrait and leadership diagram', async ({ page }) => {
-  // @step Given the connected LinkedIn profile photo is included in the site build
-  // @step When a visitor opens the homepage
+test('portrait appears only on the homepage and leadership displays the bridge', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#linkedin-portrait')).toHaveAttribute('alt','Brandon Houle, AI enablement and engineering leader');
+  await expect(page.locator('#linkedin-portrait')).toBeVisible();
   await page.goto('/leadership.html');
-  // @step Then Brandon's portrait has meaningful alternative text and the original leadership diagram remains visible
-  const portrait = page.locator('#linkedin-portrait');
-  await expect(portrait).toBeVisible();
-  await expect(portrait).toHaveAttribute('alt', "Brandon Houle, technology and AI enablement leader");
-  await expect(page.locator('.hero-art .core')).toBeVisible();
+  await expect(page.locator('#linkedin-portrait')).toHaveCount(0);
+  await expect(page.locator('.folio-art.art-1')).toBeVisible();
 });
 
 test('professional wordmark and restrained design retain all portfolio content', async ({ page }) => {
@@ -141,29 +113,25 @@ test('professional wordmark and restrained design retain all portfolio content',
   await page.goto('/');
   // @step Then the wordmark identifies Brandon Houle as a Technology Leader and the existing sections remain available
   await expect(page.locator('header .brand-name')).toHaveText('Brandon Houle');
-  await expect(page.locator('header .brand-role')).toHaveText('Technology Leader / Innovator');
+  await expect(page.locator('header .brand-role')).toHaveText('AI Enablement Leader');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('People for what makes us human');
-  await expect(page.locator('header').getByRole('link', { name: 'First 90 days' })).toHaveAttribute('href', '/first-90-days.html');
+  await expect(page.locator('footer').getByRole('link', { name: 'First 90 days' })).toHaveAttribute('href', '/first-90-days.html');
   await expect(page.locator('header').getByRole('link', { name: 'Case studies' })).toHaveAttribute('href', '/case-studies.html');
-  await expect(page.locator('header').getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog/');
+  await expect(page.locator('footer').getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog/');
   await expect(page.locator('header').getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact/');
   await expect(page.locator('header').getByRole('link', { name: 'Field Notes' })).toHaveCount(0);
   await expect(page.locator('.case-study')).toHaveCount(0);
-  await expect(page.locator('header').getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/resume.html');
+  await expect(page.locator('header').getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume.html');
 });
 
-test('How this should be made retains requirements, quality, manual cases, and development record', async ({ page }) => {
-  // @step Given the portfolio has public requirements, quality evidence, and manual cases
-  // @step When a visitor opens How this should be made
-  await page.goto('/how-this-should-be-made.html');
-  // @step Then the requirements grid, quality evidence, and manual case downloads remain available
-  await expect(page.locator('header .brand-name')).toHaveText('Brandon Houle');
-  await expect(page.locator('header .brand-role')).toHaveText('Technology Leader / Innovator');
-  await expect(page.locator('.grid[aria-label="Public requirements"] .card')).toHaveCount(20);
-  await expect(page.getByRole('heading', { name: /What has been checked/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Download manual test cases/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Download CSV/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Development record.' })).toBeVisible();
+test('retired process page stays absent and footer matches across the site', async ({ page }) => {
+  expect((await page.request.get('/how-this-should-be-made.html')).status()).toBe(404);
+  await page.goto('/');
+  const footer = await page.locator('footer').innerHTML();
+  for (const route of ['/resume.html','/contact/','/blog/','/leadership.html','/case-studies.html','/ai-enablement.html','/ai-enablement-perspectives.html','/independent/','/first-90-days.html','/recruiter/','/how-i-think-about-ai.html']) {
+    await page.goto(route);
+    expect(await page.locator('footer').innerHTML()).toBe(footer);
+  }
 });
 
 test('editorial logbook profile shows the requested identity and contact details', async ({ page }) => {
@@ -172,16 +140,16 @@ test('editorial logbook profile shows the requested identity and contact details
   await page.goto('/');
   // @step Then Brandon's two-line role mark, website, and contact form are visible
   await expect(page.locator('header .brand-name')).toHaveText('Brandon Houle');
-  await expect(page.locator('header .brand-role')).toHaveText('Technology Leader / Innovator');
+  await expect(page.locator('header .brand-role')).toHaveText('AI Enablement Leader');
   await expect(page.getByRole('link', { name: 'brandonhoule.com' })).toHaveAttribute('href', 'https://brandonhoule.com');
   await expect(page.locator('.site-footer').getByRole('link', { name: 'Contact form' })).toHaveAttribute('href', '/contact/');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://brandonhoule.com/');
   await expect(page.locator('.case-study')).toHaveCount(0);
   await expect(page.locator('.note-entry')).toHaveCount(0);
-  await expect(page.locator('.profile-portrait img')).toBeVisible();
+  await expect(page.locator('.hero-portrait img')).toBeVisible();
 });
 
-test('editorial styling uses display typography and unboxed case notes', async ({ page }) => {
+test('editorial styling uses display typography and case cards', async ({ page }) => {
   // @step Given the homepage uses text-led career content and the selected editorial direction
   // @step When a visitor reads the profile and case notes
   await page.goto('/#case-studies');
@@ -190,8 +158,8 @@ test('editorial styling uses display typography and unboxed case notes', async (
   expect(headingFont).toContain('Georgia');
   await page.goto('/case-studies.html');
   await expect(page.locator('.case-study')).toHaveCount(3);
-  await expect(page.locator('.case-study').first()).toHaveCSS('border-radius', '0px');
-  await expect(page.locator('.case-study').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('.case-study').first()).toHaveCSS('border-radius', '14px');
+  await expect(page.locator('.case-study').first()).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(page.locator('.case-study').first()).toHaveCSS('border-bottom-style', 'solid');
 });
 
@@ -211,8 +179,9 @@ test('case studies and an empty blog have separate pages', async ({ page }) => {
   await expect(page.locator('.resume-contact').getByRole('link', { name: 'Contact form' })).toHaveCount(0);
   await expect(page.locator('.resume-contact')).not.toContainText('brandonhoule.com');
   await expect(page.locator('.resume-contact').getByRole('link', { name: 'linkedin.com/in/brandon-houle' })).toHaveAttribute('href', 'https://www.linkedin.com/in/brandon-houle');
+  await page.locator('.cv-group > summary').first().click();
   await expect(page.getByRole('heading', { name: /Manager, Applied Automation and AgentOps/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Download resume PDF' })).toHaveAttribute('href', '/downloads/Brandon-Houle-Resume.pdf');
+  await expect(page.getByRole('link', { name: 'Download résumé PDF' })).toHaveAttribute('href', '/downloads/Brandon-Houle-Resume.pdf');
 });
 
 test('leadership page presents the governance starter kit and broader models', async ({ page }) => {
@@ -238,7 +207,7 @@ test('resume page omits the contact form and presents professional resume links'
   await expect(contact).toContainText('linkedin.com/in/brandon-houle');
 });
 
-test('footer gives direct access to profile, writing, contact, and build notes', async ({ page }) => {
+test('footer gives direct access to profile, writing, contact, without retired build notes', async ({ page }) => {
   // Feature: spec/features/restructure-portfolio-pages-and-correct-the-public-resume.feature
   // @step Given a visitor has reached the end of any portfolio page
   await page.goto('/');
@@ -249,26 +218,19 @@ test('footer gives direct access to profile, writing, contact, and build notes',
   await expect(footer.getByRole('link', { name: 'Online resume' })).toHaveAttribute('href', '/resume.html');
   await expect(footer.getByRole('link', { name: 'Download resume' })).toHaveAttribute('href', '/downloads/Brandon-Houle-Resume.pdf');
   await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/brandon-houle');
-  await expect(footer.getByRole('link', { name: 'How this should be made' })).toHaveAttribute('href', '/how-this-should-be-made.html');
+  await expect(footer.getByRole('link', { name: 'How this should be made' })).toHaveCount(0);
   await expect(footer.getByRole('link', { name: 'Contact form' })).toHaveAttribute('href', '/contact/');
   await expect(footer.getByRole('link', { name: 'Field Notes' })).toHaveCount(0);
   await expect(footer.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog/');
 });
 
-test('development record lists every available revision with exact GitHub links', async ({ page }) => {
-  // @step Given the build has access to the checked-out repository history
-  // @step When a visitor opens the development record
-  await page.goto('/how-this-should-be-made.html#commits');
-  // @step Then every available commit shows its date, subject, and exact GitHub revision link
-  const commits = await page.evaluate(async () => (await fetch('/commits.json')).json());
-  const rows = page.locator('#commit-list li');
-  await expect(rows).toHaveCount(commits.length);
+test('development record retains public revision identifiers without email', async ({ page }) => {
+  const commits = await (await page.request.get('/commits.json')).json();
   expect(commits.length).toBeGreaterThan(0);
-  for (const [index, commit] of commits.entries()) {
-    const row = rows.nth(index);
-    await expect(row.locator('time')).toHaveAttribute('datetime', commit.date);
-    await expect(row.locator('a')).toHaveAttribute('href', `https://github.com/brandonhoule1/portfolio/commit/${commit.sha}`);
-    await expect(row.locator('code')).toHaveText(commit.shortSha);
+  for (const commit of commits) {
+    expect(commit.sha).toMatch(/^[a-f0-9]{40}$/);
+    expect(commit.shortSha).toBe(commit.sha.slice(0,7));
+    expect(commit.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(commit).not.toHaveProperty('email');
   }
-  await expect(page.locator('body')).not.toContainText('73150451+brandonhoule1@users.noreply.github.com');
 });

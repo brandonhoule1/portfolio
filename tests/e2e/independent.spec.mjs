@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('independent studies are available from shared navigation', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Independent studies' }).click();
+  await page.locator('.site-footer').getByRole('link', { name: 'Independent studies' }).click();
   await expect(page).toHaveURL(/\/independent\/$/);
 });
 

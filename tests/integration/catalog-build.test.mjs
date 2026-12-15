@@ -22,7 +22,7 @@ test('build emits requirements and evidence pages', () => {
   // @step Given source and dependencies are checked during the quality run
   assert.ok(!fs.existsSync('dist/requirements.html'));
   assert.ok(!fs.existsSync('dist/evidence.html'));
-  assert.ok(fs.existsSync('dist/how-this-should-be-made.html'));
+  assert.ok(!fs.existsSync('dist/how-this-should-be-made.html'));
   assert.ok(!fs.existsSync('dist/field-notes.html'));
   assert.ok(fs.existsSync('dist/blog/index.html'));
   assert.ok(fs.existsSync('dist/contact/index.html'));
@@ -43,15 +43,15 @@ test('build emits requirements and evidence pages', () => {
   assert.match(home, /Technology Leader \/ Innovator/);
   assert.match(home, /case-studies/);
   assert.doesNotMatch(home, /field-notes/i);
-  assert.match(home, /AI for routine work\.<br><em>People for what makes us human\.<\/em>/);
+  assert.match(home, /AI for routine work\.<br><em>People<\/em> for what makes us human\./);
   assert.match(home, /judgment, feeling, thinking, creativity, and decisions/);
-  assert.doesNotMatch(home, /AI-Powered Acquisition Command Center|Understand the system/);
+  assert.match(home, /AI-Powered Acquisition Command Center/);
   assert.doesNotMatch(home, /commit-list|Quality evidence/);
   assert.doesNotMatch(home, /<!--(?:CASE_STUDIES|FIELD_NOTES|BLOG_POSTS|SITE_HEADER|SITE_FOOTER)-->/);
   const blog = fs.readFileSync('dist/blog/index.html', 'utf8');
   const cases = fs.readFileSync('dist/case-studies.html', 'utf8');
   const resume = fs.readFileSync('dist/resume.html', 'utf8');
-  const process = fs.readFileSync('dist/how-this-should-be-made.html', 'utf8');
+  const catalog = JSON.parse(fs.readFileSync('dist/requirements.json','utf8'));
   assert.match(blog, /rel="canonical" href="https:\/\/brandonhoule.com\/blog\/"/);
   assert.match(blog, /No articles published yet\./);
   assert.doesNotMatch(blog, /DRAFT FOR REVIEW|AI adoption is an organizational design question/);
@@ -59,14 +59,12 @@ test('build emits requirements and evidence pages', () => {
   assert.match(cases, /AI-Powered Acquisition Command Center/);
   assert.match(cases, /From Happy-Path Testing to AI-Assisted Quality Engineering/);
   assert.match(cases, /Building an AI-Enabled Enterprise Self-Service Platform/);
-  assert.doesNotMatch(resume, /Contact form/);
+  assert.doesNotMatch(resume, /<form/);
   assert.doesNotMatch(resume, /mailto:|\d{3}-\d{3}-\d{4}/);
   assert.match(resume, /linkedin.com\/in\/brandon-houle/);
-  assert.match(process, /Development record/);
-  assert.match(process, /commit-list/);
-  assert.match(process, /GitHub issue #20/);
-  assert.match(process, /Security suggestions/);
-  assert.match(fs.readFileSync('dist/_redirects', 'utf8'), /how-this-was-made\.html/);
+  assert.ok(catalog.some(item => item.githubIssue === 20));
+  assert.doesNotMatch(fs.readFileSync('dist/_redirects','utf8'), /how-this-should-be-made/);
+  assert.equal(resume.match(/<footer.*?<\/footer>/s)[0],home.match(/<footer.*?<\/footer>/s)[0]);
   assert.match(fs.readFileSync('dist/_redirects', 'utf8'), /Brandon-Houle-AI-Enablement-Resume\.pdf/);
   assert.match(fs.readFileSync('dist/_redirects', 'utf8'), /\/blog\.html \/blog\//);
   // @step When security results are published
