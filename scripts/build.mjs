@@ -123,6 +123,8 @@ fs.writeFileSync(path.join(out, 'manual-test-cases.csv'), renderManualCasesCsv(m
 fs.writeFileSync(path.join(out, 'manual-test-cases.md'), renderManualCasesMarkdown(manualCases));
 fs.writeFileSync(path.join(out, '_redirects'), [
   '/downloads/Brandon-Houle-AI-Enablement-Resume.pdf /downloads/Brandon-Houle-Resume.pdf 301',
+  '/how-this-should-be-made / 301',
+  '/how-this-should-be-made.html / 301',
   '/blog.html /blog/ 301',
   '/contact.html /contact/ 301'
 ].join('\n') + '\n');

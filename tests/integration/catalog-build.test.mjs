@@ -63,7 +63,7 @@ test('build emits requirements and evidence pages', () => {
   assert.doesNotMatch(resume, /mailto:|\d{3}-\d{3}-\d{4}/);
   assert.match(resume, /linkedin.com\/in\/brandon-houle/);
   assert.ok(catalog.some(item => item.githubIssue === 20));
-  assert.doesNotMatch(fs.readFileSync('dist/_redirects','utf8'), /how-this-should-be-made/);
+  assert.match(fs.readFileSync('dist/_redirects','utf8'), /^\/how-this-should-be-made \/ 301$/m);
   assert.equal(resume.match(/<footer.*?<\/footer>/s)[0],home.match(/<footer.*?<\/footer>/s)[0]);
   assert.match(fs.readFileSync('dist/_redirects', 'utf8'), /Brandon-Houle-AI-Enablement-Resume\.pdf/);
   assert.match(fs.readFileSync('dist/_redirects', 'utf8'), /\/blog\.html \/blog\//);
