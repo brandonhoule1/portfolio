@@ -162,3 +162,23 @@ body main .folio-banner:has(.art-5):first-child{min-height:21vw;padding-block:2v
 body main .folio-banner:has(.art-5) .folio-actions:empty{display:none}
 body .folio-banner .art-5{max-height:21vw}
 @media(max-width:899px){body .folio-banner .art-5{max-height:none}}
+@media screen and (max-width:760px) {
+  body:has(> .home-header) .home-header {
+    position:relative; inset:auto; display:flex; flex-direction:column; gap:8px; padding:12px 12px 8px;
+  }
+  body:has(> .home-header) .home-header nav.home-nav {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 4px; width:100%; padding:0; margin:0;
+  }
+  body .home-header nav.home-nav a {
+    display:grid; place-items:center; min-height:40px; padding:0; font-size:.82rem;
+  }
+  body .home-header nav.home-nav a[aria-current="page"]::after { bottom:1px; left:20%; right:20%; }
+  .home-page .mockup-hero { padding:24px 5vw; grid-template-columns:minmax(0,1fr); }
+  .home-page .mockup-hero-copy,.home-page .mockup-intro { width:100%; max-width:none; }
+  .home-page .mockup-kicker { gap:1.5vw; font-size:clamp(9px,2.6vw,12px); letter-spacing:.09em; margin:0 0 16px; line-height:1.4; }
+  .home-page .mockup-hero h1 { font-size:clamp(28px,8.65vw,52px); text-wrap:balance; line-height:1.08; }
+  .home-page .mockup-actions { display:grid; gap:10px; }
+  .home-page .mockup-button { justify-content:center; }
+  .home-page .hero-portrait { z-index:2; width:min(100%,310px); height:auto; aspect-ratio:1.12; overflow:hidden; }
+  body .site-footer { padding-bottom:calc(90px + env(safe-area-inset-bottom)); }
+}

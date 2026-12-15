@@ -13,7 +13,7 @@ test('Pages security headers are built and executable scripts are self-hosted', 
   assert.match(headers, /script-src 'self' https:\/\/challenges\.cloudflare\.com/);
   assert.match(headers, /frame-src https:\/\/challenges\.cloudflare\.com/);
   assert.match(headers, /connect-src 'self' https:\/\/challenges\.cloudflare\.com/);
-  assert.match(headers, /style-src 'self' 'sha256-[^']+' 'sha256-[^']+';/);
+  assert.match(headers, /style-src 'self' 'sha256-[^']+' 'sha256-[^']+' 'sha256-KvwtAheb9sBEvCKqy2ur72EXySWC/3kMOVT/giDBZ0Q=';/);
   assert.match(headers, /style-src-attr 'unsafe-inline';/);
   assert.match(headers, /connect-src[^;]*https:\/\/www\.chatbase\.com/);
   assert.match(headers, /frame-src[^;]*https:\/\/www\.chatbase\.com/);
