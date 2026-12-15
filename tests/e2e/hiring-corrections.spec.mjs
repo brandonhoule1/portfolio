@@ -122,6 +122,7 @@ test('contact guidance uses only the existing message field and survives a local
       token.value = 'synthetic-local-test-token';
     }
   });
+  const turnstileEnabled = await page.locator('#contact-form').getAttribute('data-turnstile-enabled') === 'true';
   const before = await page.locator('#contact-form').evaluate(form => [...new FormData(form).keys()].filter(key => key !== 'cf-turnstile-response').sort());
   expect(before).toEqual(['company','email','message','name','subject'].sort());
   await page.getByRole('button', { name: 'Send message' }).click();
@@ -129,9 +130,13 @@ test('contact guidance uses only the existing message field and survives a local
   const submitted = await new Response(captured, { headers: { 'content-type': contentType } }).formData();
   expect(submitted.getAll('message')).toEqual(['Synthetic role: AI enablement lead. Team challenge: clarify workflow ownership. Public posting: https://example.invalid/role']);
   expect([...submitted.keys()].filter(key => key !== 'cf-turnstile-response').sort()).toEqual(['company','email','message','name','subject'].sort());
-  expect(submitted.getAll('cf-turnstile-response').length).toBeLessThanOrEqual(1);
+  expect(submitted.getAll('cf-turnstile-response')).toEqual(turnstileEnabled ? ['synthetic-local-test-token'] : []);
   await expect(page.locator('#contact-status')).toContainText('Local verification failure');
-  await expect(page.locator('#message')).toHaveValue(/Synthetic role: AI enablement lead/);
+  await expect(page.locator('#name')).toHaveValue('Synthetic Portfolio Reviewer');
+  await expect(page.locator('#email')).toHaveValue('reviewer@example.invalid');
+  await expect(page.locator('#subject')).toHaveValue('Synthetic role review');
+  await expect(page.locator('#message')).toHaveValue('Synthetic role: AI enablement lead. Team challenge: clarify workflow ownership. Public posting: https://example.invalid/role');
+  await expect(page.locator('#company')).toHaveValue('');
 });
 
 test('both homepage audiences can reach the contact prompt with keyboard activation', async ({ page }) => {
