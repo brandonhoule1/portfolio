@@ -66,7 +66,7 @@ test('manager needs map to source cases, plan lenses and grounded limits', async
   }
   await expect(page.locator('#fit-adoption')).toContainText('have not been verified');
   await expect(page.locator('#fit-delivery a[href*="case-1-recovery"]')).toBeVisible();
-  await expect(page.locator('#learning-and-value')).toContainText('Adoption and ROI were not measured');
+  await expect(page.locator('#learning-and-value')).toContainText('I don’t have measured adoption or ROI figures');
   await expect(page.locator('#learning-and-value a[href="/independent/"]')).toBeVisible();
 });
 
@@ -94,9 +94,10 @@ test('contact guidance uses only the existing message field and survives a local
   // @step When the visitor includes optional role context in the message
   // @step Then the locally intercepted request contains the description once
   // @step And a simulated failure preserves the message without external delivery
-  let captured;
+  let captured, contentType;
   await page.route('**/api/contact', async route => {
     captured = await route.request().postDataBuffer();
+    contentType = route.request().headers()["content-type"];
     await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Local verification failure.' }) });
   });
   await page.goto('/contact/#contact-form');
@@ -124,7 +125,11 @@ test('contact guidance uses only the existing message field and survives a local
   const before = await page.locator('#contact-form').evaluate(form => [...new FormData(form).keys()].filter(key => key !== 'cf-turnstile-response').sort());
   expect(before).toEqual(['company','email','message','name','subject'].sort());
   await page.getByRole('button', { name: 'Send message' }).click();
-  await expect.poll(() => captured?.toString('utf8')).toContain('Synthetic role: AI enablement lead');
+  await expect.poll(() => Boolean(captured)).toBe(true);
+  const submitted = await new Response(captured, { headers: { 'content-type': contentType } }).formData();
+  expect(submitted.getAll('message')).toEqual(['Synthetic role: AI enablement lead. Team challenge: clarify workflow ownership. Public posting: https://example.invalid/role']);
+  expect([...submitted.keys()].filter(key => key !== 'cf-turnstile-response').sort()).toEqual(['company','email','message','name','subject'].sort());
+  expect(submitted.getAll('cf-turnstile-response').length).toBeLessThanOrEqual(1);
   await expect(page.locator('#contact-status')).toContainText('Local verification failure');
   await expect(page.locator('#message')).toHaveValue(/Synthetic role: AI enablement lead/);
 });
@@ -171,9 +176,9 @@ test('brief print works without a worksheet and the resource calculators still u
   if (await chatBubble.count()) await expect(chatBubble).toBeVisible();
   await page.goto('/resources/roi/');
   await expect(page.locator('output')).toContainText('30.0 hours recovered');
-  await expect(page.locator('output')).toContainText('-100.0%');
+  await expect(page.locator('output')).toContainText(/(?:^|\n)Cash ROI -100\.0%(?:\n|$)/);
   await page.locator('input[name="q6"]').fill('1000');
-  await expect(page.locator('output')).toContainText('100.0%');
+  await expect(page.locator('output')).toContainText(/(?:^|\n)Cash ROI 100\.0%(?:\n|$)/);
   await expect(page.locator('output')).toContainText('30.0 hours recovered');
   await page.locator('input[name="q4"]').fill('0');
   await page.locator('input[name="q5"]').fill('0');
