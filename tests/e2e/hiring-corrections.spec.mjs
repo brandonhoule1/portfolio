@@ -107,7 +107,21 @@ test('contact guidance uses only the existing message field and survives a local
   await page.locator('#email').fill('reviewer@example.invalid');
   await page.locator('#subject').fill('Synthetic role review');
   await page.locator('#message').fill('Synthetic role: AI enablement lead. Team challenge: clarify workflow ownership. Public posting: https://example.invalid/role');
-  const before = await page.locator('#contact-form').evaluate(form => [...new FormData(form).keys()].sort());
+  // The local preview may include the production Turnstile configuration.
+  // Supply a synthetic token only to the intercepted request.
+  await page.locator('#contact-form').evaluate(form => {
+    if (form.dataset.turnstileEnabled === 'true') {
+      let token = form.querySelector('[name="cf-turnstile-response"]');
+      if (!token) {
+        token = document.createElement('input');
+        token.type = 'hidden';
+        token.name = 'cf-turnstile-response';
+        form.append(token);
+      }
+      token.value = 'synthetic-local-test-token';
+    }
+  });
+  const before = await page.locator('#contact-form').evaluate(form => [...new FormData(form).keys()].filter(key => key !== 'cf-turnstile-response').sort());
   expect(before).toEqual(['company','email','message','name','subject'].sort());
   await page.getByRole('button', { name: 'Send message' }).click();
   await expect.poll(() => captured?.toString('utf8')).toContain('Synthetic role: AI enablement lead');
